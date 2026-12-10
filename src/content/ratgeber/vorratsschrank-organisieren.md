@@ -4,8 +4,6 @@ kurzantwort: Räume den Schrank komplett aus, sortiere Abgelaufenes aus, bilde K
 kategorie: Küche & Vorrat
 datum: 2026-12-10
 lesezeit: 5
-bild: ../../assets/img/stock/vorratsregal.jpg
-bildAlt: "Vorratsregal mit Glasdosen voller Mehl, Reis und Hülsenfrüchten"
 faq:
   - frage: Muss ich alles umfüllen?
     antwort: Nein. Umfüllen lohnt sich vor allem bei offenen Packungen und Lebensmitteln, die du oft verwendest – Mehl, Zucker, Reis, Pasta, Müsli, Nüsse.

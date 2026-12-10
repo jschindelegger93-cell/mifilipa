@@ -4,8 +4,6 @@ kurzantwort: Trockene Lebensmittel lagerst du am besten kühl, dunkel, trocken u
 kategorie: Küche & Vorrat
 datum: 2026-12-10
 lesezeit: 5
-bild: ../../assets/img/stock/vorratsregal.jpg
-bildAlt: "Trockene Vorräte in Glasdosen im Regal"
 faq:
   - frage: Gehört Kaffee in den Kühlschrank?
     antwort: Eher nicht. Beim Herausnehmen bildet sich Kondenswasser, das dem Aroma schadet. Besser luftdicht, dunkel und bei Raumtemperatur lagern.

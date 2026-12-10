@@ -4,8 +4,8 @@ kurzantwort: Eine Lasergravur wird maschinell nach einer digitalen Vorlage erste
 kategorie: Gravur & Pflege
 datum: 2026-12-10
 lesezeit: 4
-bild: ../../assets/img/stock/feder-brief.jpg
-bildAlt: "Federkiel und handgeschriebener Brief in Schwarz-Weiß"
+bild: ../../assets/img/gravur-detail.jpg
+bildAlt: Kalligrafische Handgravur auf Glas
 faq:
   - frage: Ist eine Handgravur haltbar?
     antwort: Ja. Auch die Handgravur wird in die Glasoberfläche eingearbeitet und ist damit dauerhaft.

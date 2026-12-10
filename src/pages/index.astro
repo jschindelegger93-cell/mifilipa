@@ -12,9 +12,6 @@ import { getCollection } from 'astro:content';
 import { site, euro, GRAVUREN, MAX_ZEICHEN, SITE_URL } from '../lib/site';
 import heroImg from '../assets/img/gravur-mama.jpg';
 import detailImg from '../assets/img/gravur-detail.jpg';
-import regalImg from '../assets/img/stock/vorratsregal.jpg';
-import briefImg from '../assets/img/stock/feder-brief.jpg';
-import handImg from '../assets/img/stock/kalligrafie-hand.jpg';
 
 const produkte = (await getCollection('produkte')).sort((a, b) => a.data.sortierung - b.data.sortierung);
 const ORDER = ['mama', 'oma', 'opa', 'papa', 'hochzeit', 'weihnachten'];
@@ -42,33 +39,38 @@ const schema = [
   schema={schema}
 >
   <!-- HERO -->
-  <section class="hero2">
-    <div class="hero2__text">
-      <p class="eyebrow">Atelier für Handgravur · Vorratsdosen aus Glas</p>
-      <h1>Von Hand graviert.<br /><em>Für jemanden,</em><br />der dir gehört.</h1>
-      <p class="hero2__lead">Glas-Vorratsdosen mit Deckel und Silikondichtung, Buchstabe für Buchstabe von Hand graviert – mit einem Namen oder als Mama, Oma, Opa, Papa.</p>
-      <div class="btn-row">
-        <a class="btn" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="hero">Dose gestalten <Icon name="arrow" /></a>
-        <a class="link-arrow" href="/shop/" data-track="cta_click" data-track-pos="hero-2">Ab {euro(S.data.preis)} · Kollektion ansehen <Icon name="arrow" /></a>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow">HANDGRAVUR · VORRATSDOSEN AUS GLAS</p>
+        <h1>Deine Vorratsdose, <span class="mark">von Hand</span> mit <span class="mark">Namen</span> graviert.</h1>
+        <p class="hero__sub">Glasdosen mit Deckel und Silikondichtung in 13 oz und 34 oz – mit deinem Wunschnamen oder als Mama, Oma, Opa, Papa. Fertig in {site.fertigungszeit}.</p>
+        <div class="btn-row">
+          <a class="btn" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="hero">Jetzt Dose gestalten <Icon name="arrow" /></a>
+          <a class="btn btn--outline" href="/shop/" data-track="cta_click" data-track-pos="hero-2">Einzeldose ab {euro(S.data.preis)}</a>
+        </div>
+        <ul class="checks">
+          <li>Jede Gravur von Hand – jede Dose ein Unikat</li>
+          <li>Fertig graviert in {site.fertigungszeit}</li>
+          <li>Gratis Versand in Österreich ab € {site.versandfreiAb}</li>
+        </ul>
       </div>
-      <div class="hero2__meta">
-        <span><strong>Handgraviert</strong>jede ein Unikat</span>
-        <span><strong>{site.fertigungszeit}</strong>bis zur fertigen Gravur</span>
-        <span><strong>13 &amp; 34 oz</strong>auch als Set</span>
-      </div>
+      <figure class="hero__media" style="margin:0">
+        <div class="hero__img">
+          <Image src={heroImg} alt="Hand hält eine Glas-Vorratsdose mit der kalligrafischen Handgravur „Mama“ ins Tageslicht" widths={[420, 640, 900, 1200]} sizes="(min-width:900px) 520px, 92vw" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="float-card float-card--tr">
+          <span class="ic-wrap"><Icon name="hand" /></span>
+          <span><strong>Von Hand graviert</strong>Keine Laser, keine Schablone</span>
+        </div>
+        <div class="float-card float-card--bl">
+          <span class="avatar" aria-hidden="true">MF</span>
+          <span><strong>Die Künstlerin</strong>graviert jede Dose persönlich</span>
+        </div>
+        <figcaption class="caption"><Icon name="pin" /> Handgravur „Mama“ · Atelier Mi Filipa</figcaption>
+      </figure>
     </div>
-    <figure class="hero2__media" style="margin:0">
-      <Image src={heroImg} alt="Hand hält eine Glas-Vorratsdose mit der kalligrafischen Handgravur „Mama“ ins Tageslicht" widths={[480, 760, 1100, 1500]} sizes="(min-width:960px) 48vw, 100vw" loading="eager" fetchpriority="high" />
-      <div class="hero2__badge" aria-hidden="true"><div><span>Unikat</span><small>N° 01 · Mama</small></div></div>
-      <figcaption class="hero2__cap"><span>Handgravur „Mama“</span><span>Atelier Mi Filipa</span></figcaption>
-    </figure>
   </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      {[0, 1].map(() => ['Mama', 'Oma', 'Lena', 'Opa', 'Papa', 'Anna & Ben', 'Filipa', 'Gerti', 'Noah', 'Familie Huber'].map((n) => <span>{n}</span>))}
-    </div>
-  </div>
 
   <!-- TRUST -->
   <section class="trust" aria-label="Vorteile">
@@ -172,18 +174,6 @@ const schema = [
     </div>
   </section>
 
-  <!-- BILDBAND -->
-  <section class="band" aria-labelledby="band-h">
-    <Image src={regalImg} alt="Dunkles Vorratsregal mit Glasdosen voller Mehl, Reis und Hülsenfrüchten" widths={[800, 1300, 1800]} sizes="100vw" />
-    <div class="container band__inner">
-      <p class="eyebrow">Die Küche als Ort</p>
-      <h2 id="band-h">Ordnung, die man <em>gern</em> ansieht.</h2>
-      <p>Klares Glas, ein dichter Deckel und ein Name, der bleibt: So wird aus dem Vorratsschrank ein Ort mit Geschichte.</p>
-      <a class="btn btn--light" href="/ratgeber/vorratsschrank-organisieren/">Vorratsschrank organisieren <Icon name="arrow" /></a>
-    </div>
-    <span class="credit">Foto: Jake Charles / Unsplash</span>
-  </section>
-
   <!-- PRODUKTE -->
   <section class="section section--white" aria-labelledby="shop-h">
     <div class="container">
@@ -225,38 +215,20 @@ const schema = [
     </div>
   </section>
 
-  <!-- NAME / STORY -->
-  <section class="section" aria-labelledby="story-h">
-    <div class="container story">
-      <figure style="margin:0" class="reveal">
-        <div class="media-frame" style="aspect-ratio:3/2"><Image src={briefImg} alt="Schwarz-weißes Stillleben: Federkiel, Tintenfass und ein handgeschriebener spanischer Brief „Querido…“" widths={[600, 1000, 1400]} sizes="(min-width:900px) 52vw, 100vw" /></div>
-        <figcaption class="fig-cap"><span>Querido … – geschrieben, nicht gedruckt</span><span>Foto: mayte wisniewski / Unsplash</span></figcaption>
-      </figure>
-      <div>
-        <p class="eyebrow">Der Name</p>
-        <p class="story__big" aria-hidden="true">Mi Filipa</p>
-        <p class="story__trans">spanisch für „meine Filipa“</p>
-        <h2 id="story-h" style="font-size:var(--fs-h3)">Etwas, das jemandem gehört.</h2>
-        <p class="muted measure">Ein Name macht aus einem Gegenstand etwas Eigenes. Genau darum geht es bei Mi Filipa: Dosen, die nicht irgendwem gehören, sondern <em>meiner</em> Mama, <em>meiner</em> Oma, <em>meiner</em> Lena. Das Monogramm aus M und F ist gezeichnet wie eine Gravur – mit langen, schrägen Linien.</p>
-        <a class="link-arrow" href="/ueber-mich/">Die Geschichte <Icon name="arrow" /></a>
-      </div>
-    </div>
-  </section>
-
   <!-- KÜNSTLERIN -->
-  <section class="section section--sand" aria-labelledby="kuenstlerin-h">
+  <section class="section" aria-labelledby="kuenstlerin-h">
     <div class="container split split--rev">
-      <figure style="margin:0" class="reveal">
-        <div class="media-frame" style="aspect-ratio:4/5"><Image src={handImg} alt="Hand schreibt mit einem Stift kalligrafische Buchstaben auf weißes Papier" widths={[500, 800, 1100]} sizes="(min-width:900px) 45vw, 100vw" /></div>
-        <figcaption class="fig-cap"><span>Symbolbild · Atelier-Fotos folgen</span><span>Foto: Rachel McDermott / Unsplash</span></figcaption>
-      </figure>
+      <div class="media-frame reveal" style="aspect-ratio:4/5;display:grid;place-items:center;background:var(--sand)">
+        <!-- [PLATZHALTER] Porträt der Künstlerin beim Gravieren, Tageslicht, Hochformat 4:5 -->
+        <p class="center muted small" style="padding:24px;max-width:30ch">[PLATZHALTER] Foto der Künstlerin beim Gravieren · Tageslicht, Hochformat 4:5</p>
+      </div>
       <div>
-        <p class="eyebrow">Die Künstlerin</p>
-        <h2 id="kuenstlerin-h">Hinter jeder Gravur steht <em>eine Hand.</em></h2>
+        <p class="eyebrow">DIE KÜNSTLERIN</p>
+        <h2 id="kuenstlerin-h">Hinter jeder Gravur steht eine Hand</h2>
         <blockquote class="quote">„Ich graviere jede Dose so, als wäre sie für meine eigene Familie.“</blockquote>
-        <p class="muted measure">Mi Filipa ist das Atelier einer jungen Gravur-Künstlerin. Keine Maschine, keine Schablone – jeder Schwung entsteht in dem Moment, in dem er ins Glas gezogen wird. [PLATZHALTER: 2–3 Sätze zur Künstlerin]</p>
+        <p class="muted measure">Mi Filipa ist das Atelier einer jungen Gravur-Künstlerin. {site.bedeutung} Der Name steht für das, worum es bei jeder Dose geht: etwas Eigenes, Persönliches, das einem Menschen gehört. [PLATZHALTER: 2–3 Sätze zur Künstlerin – Werdegang, seit wann sie graviert]</p>
         <p class="signature" aria-hidden="true">Mi Filipa</p>
-        <a class="link-arrow" href="/ueber-mich/">Das Atelier <Icon name="arrow" /></a>
+        <a class="link-arrow" href="/ueber-mich/">Mehr über mich <Icon name="arrow" /></a>
       </div>
     </div>
   </section>

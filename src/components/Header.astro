@@ -1,59 +1,46 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { site } from '../lib/site';
+import { nav, site } from '../lib/site';
 const path = Astro.url.pathname;
-const left = [
-  { href: '/shop/', label: 'Shop' },
-  { href: '/gravur/', label: 'Die Gravur' },
-  { href: '/geschenke/', label: 'Geschenke' },
-];
-const right = [
-  { href: '/ratgeber/', label: 'Ratgeber' },
-  { href: '/ueber-mich/', label: 'Atelier' },
-];
-const isActive = (href: string) => path.startsWith(href);
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
-<header class="hd" data-header>
-  <div class="hd__inner">
-    <button class="hd__burger" type="button" data-menu-open aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span>
-    </button>
-    <nav class="hd__nav hd__nav--l" aria-label="Hauptnavigation links">
-      {left.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
-    </nav>
-    <a class="hd__logo" href="/" aria-label={`${site.marke} – Startseite`}>
-      <Logo class="hd__mono" />
-      <span class="hd__word">Mi Filipa</span>
-      <span class="hd__sub">Atelier für Handgravur</span>
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label={`${site.marke} – Startseite`}>
+      <Logo />
+      <span class="brand__word">Mi Filipa</span>
     </a>
-    <div class="hd__nav hd__nav--r">
-      <nav aria-label="Hauptnavigation rechts">
-        {right.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
-      </nav>
-      <button class="hd__cart" type="button" data-cart-open aria-label="Warenkorb öffnen">
-        <span class="hd__cart-label">Korb</span>
-        <Icon name="bag" class="hd__cart-ic" />
-        <span class="hd__count" data-cart-count data-count="0"></span>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <a class="btn btn--sm header__cta" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="header">Dose gestalten <Icon name="arrow" /></a>
+      <button class="cart-btn" type="button" data-cart-open aria-label="Warenkorb öffnen">
+        <Icon name="bag" />
+        <span class="cart-btn__count" data-cart-count data-count="0"></span>
       </button>
+      <button class="burger" type="button" data-menu-open aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><Icon name="menu" /></button>
     </div>
   </div>
 </header>
 <div class="mobile-menu" id="mobile-menu" data-menu role="dialog" aria-modal="true" aria-label="Menü" hidden>
   <div class="mobile-menu__top">
-    <span></span>
-    <a class="hd__logo hd__logo--menu" href="/"><Logo class="hd__mono" /><span class="hd__word">Mi Filipa</span></a>
+    <a class="brand" href="/"><Logo /><span class="brand__word">Mi Filipa</span></a>
     <button class="icon-btn" type="button" data-menu-close aria-label="Menü schließen"><Icon name="x" /></button>
   </div>
   <nav aria-label="Mobile Navigation">
     <ul>
-      {[...left, ...right, { href: '/faq/', label: 'Fragen & Antworten' }, { href: '/kontakt/', label: 'Kontakt' }].map((n, i) => (
-        <li><a href={n.href}><span class="mm__num">{String(i + 1).padStart(2, '0')}</span>{n.label}</a></li>
-      ))}
+      <li><a href="/">Startseite <Icon name="arrow" /></a></li>
+      {nav.map((n) => <li><a href={n.href}>{n.label} <Icon name="arrow" /></a></li>)}
+      <li><a href="/faq/">FAQ <Icon name="arrow" /></a></li>
+      <li><a href="/kontakt/">Kontakt <Icon name="arrow" /></a></li>
     </ul>
   </nav>
   <div class="mobile-menu__foot">
-    <a class="btn btn--block" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="menu">Dose gestalten <Icon name="arrow" /></a>
-    <p class="script center" style="font-size:1.6rem;margin:8px 0 0;text-align:center">{site.bedeutung}</p>
+    <a class="btn btn--block" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="menu">Jetzt Dose gestalten <Icon name="arrow" /></a>
+    <a class="btn btn--outline btn--block" href={`mailto:${site.email}`} data-track="email_click"><Icon name="mail" /> {site.email}</a>
   </div>
 </div>

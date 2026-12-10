@@ -4,6 +4,8 @@ kurzantwort: Eine plastikfreie Küche entsteht Schritt für Schritt – Vorräte
 kategorie: Küche & Vorrat
 datum: 2026-12-10
 lesezeit: 4
+bild: ../../assets/img/stock/vorratsregal.jpg
+bildAlt: "Glasdosen statt Plastik im Vorratsregal"
 faq:
   - frage: Soll ich alle Plastikdosen sofort wegwerfen?
     antwort: Nein. Nutze vorhandene Dosen weiter und ersetze sie nach und nach. Wegwerfen erzeugt nur zusätzlichen Müll.

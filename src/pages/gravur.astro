@@ -6,6 +6,7 @@ import SectionHead from '../components/SectionHead.astro';
 import FaqList from '../components/FaqList.astro';
 import JarPreview from '../components/JarPreview.astro';
 import CtaBand from '../components/CtaBand.astro';
+import VideoBand from '../components/VideoBand.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { site, GRAVUREN, MAX_ZEICHEN } from '../lib/site';
@@ -47,6 +48,8 @@ const schema = [
       </ol>
     </div>
   </section>
+
+  <VideoBand eyebrow="DER SCHWUNG" title="Haarstrich, Schattenstrich, Schwung." text="Kalligrafie lebt vom Wechsel zwischen feinen und kräftigen Linien. Genau diesen Rhythmus überträgt die Künstlerin in jede Gravur." />
 
   <section class="section section--sand">
     <div class="container preview-tool" data-preview-tool>

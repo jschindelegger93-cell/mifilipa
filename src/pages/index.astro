@@ -7,6 +7,7 @@ import PostCard from '../components/PostCard.astro';
 import FaqList from '../components/FaqList.astro';
 import JarPreview from '../components/JarPreview.astro';
 import CtaBand from '../components/CtaBand.astro';
+import VideoBand from '../components/VideoBand.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { site, euro, GRAVUREN, MAX_ZEICHEN, SITE_URL } from '../lib/site';
@@ -198,6 +199,8 @@ const schema = [
       </ol>
     </div>
   </section>
+
+  <VideoBand />
 
   <!-- WARUM HANDGRAVUR -->
   <section class="section section--ink" aria-labelledby="warum-h">

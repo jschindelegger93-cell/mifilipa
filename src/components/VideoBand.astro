@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+interface Props { eyebrow?: string; title?: string; text?: string }
+const { eyebrow = 'HANDGRAVUR IN BEWEGUNG', title = 'Jeder Schwung entsteht von Hand.', text = 'Wie mit der Feder auf Papier – nur dauerhaft im Material. Keine Vorlage, keine Maschine.' } = Astro.props;
+---
+<section class="section vband" aria-label={title}>
+  <div class="container vband__grid">
+    <div class="vband__text-col">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      <p class="vband__text">{text}</p>
+      <a class="btn" href="/gravur/" data-track="cta_click" data-track-pos="videoband">So entsteht deine Gravur <Icon name="arrow" /></a>
+    </div>
+    <figure class="vband__media">
+      <div class="vband__frame">
+        <video class="vband__video" autoplay muted loop playsinline preload="metadata" poster="/video/kalligrafie-poster.jpg" aria-hidden="true" data-vband>
+          <source src="/video/kalligrafie.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <figcaption class="caption">Kalligrafie mit Spitzfeder · Video: Mixkit</figcaption>
+    </figure>
+  </div>
+</section>
+<script>
+  const v = document.querySelector<HTMLVideoElement>('[data-vband]');
+  if (v) {
+    const rm = matchMedia('(prefers-reduced-motion: reduce)');
+    if (rm.matches) { v.pause(); v.removeAttribute('autoplay'); }
+    if ('IntersectionObserver' in window && !rm.matches) {
+      new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.15 }).observe(v);
+    }
+  }
+</script>

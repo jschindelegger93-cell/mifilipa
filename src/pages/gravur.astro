@@ -10,6 +10,8 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { site, GRAVUREN, MAX_ZEICHEN } from '../lib/site';
 import detail from '../assets/img/gravur-detail.jpg';
+import atelier from '../assets/img/stock/atelier-werkbank.jpg';
+import hand from '../assets/img/stock/kalligrafie-hand.jpg';
 const faq = (await getCollection('faq')).filter((f) => f.data.thema === 'Gravur').map((f) => f.data);
 const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Die Gravur', href: '/gravur/' }];
 const schema = [
@@ -17,14 +19,14 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) },
 ];
 ---
-<Base title="Die Handgravur – so entsteht deine Dose | Mi Filipa" description="Jede Mi-Filipa-Dose wird von Hand graviert: kalligrafisch, dauerhaft im Glas, jede ein Unikat. So läuft es ab – von der Bestellung bis zur fertigen Gravur." crumbs={crumbs} schema={schema}>
+<Base title="Die Handgravur – kalligrafisch, von Hand | Mi Filipa" description="Bei Mi Filipa wird jede Gravur von Hand gezogen: kalligrafisch, dauerhaft, jedes Stück ein Unikat. So läuft es ab – von der Bestellung bis zur fertigen Gravur." crumbs={crumbs} schema={schema}>
   <section class="page-hero">
     <div class="container split">
       <div>
         <Crumbs items={crumbs} />
         <p class="eyebrow">DIE GRAVUR</p>
         <h1>Jede Gravur entsteht <span class="mark">von Hand</span>.</h1>
-        <p class="lead">Bei Mi Filipa graviert eine junge Künstlerin jede Dose persönlich – mit kalligrafischem Schwung, direkt ins Glas. Kein Laser, keine Schablone, keine zwei gleichen Stücke.</p>
+        <p class="lead">Bei Mi Filipa graviert eine junge Künstlerin jedes Stück persönlich – mit kalligrafischem Schwung, direkt ins Material. Kein Laser, keine Schablone, keine zwei gleichen Stücke.</p>
         <a class="btn" href="/shop/set-s-und-l/" style="margin-top:12px">Dose gestalten <Icon name="arrow" /></a>
       </div>
       <figure style="margin:0">
@@ -36,7 +38,7 @@ const schema = [
 
   <section class="section">
     <div class="container">
-      <SectionHead eyebrow="DER ABLAUF" title="Von deinem Namen zur fertigen Dose" center />
+      <SectionHead eyebrow="DER ABLAUF" title="Von deinem Namen zur fertigen Gravur" center />
       <ol class="steps">
         <li class="step reveal"><span class="step__num">1</span><div><h3>Gestalten</h3><p>Du wählst Größe und Gravur: einen Namen bis {MAX_ZEICHEN} Zeichen oder Mama, Oma, Opa, Papa.</p><span class="step__time"><Icon name="clock" /> ca. 2 Minuten</span></div></li>
         <li class="step reveal"><span class="step__num">2</span><div><h3>Bestätigen</h3><p>Du bekommst eine Bestätigung mit Zahlungsinfos. Bei Unklarheiten zur Schreibweise fragen wir nach.</p><span class="step__time"><Icon name="clock" /> innerhalb 1 Werktags</span></div></li>
@@ -55,6 +57,21 @@ const schema = [
         <a class="btn" style="margin-top:24px" href="/shop/set-s-und-l/" data-preview-cta>So gravieren lassen <Icon name="arrow" /></a>
       </div>
       <div><JarPreview id="gp-jar" text="Filipa" /></div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container split">
+      <figure style="margin:0" class="reveal">
+        <div class="media-frame" style="aspect-ratio:4/3"><Image src={atelier} alt="Hände an einer Werkbank mit feinem Werkzeug" widths={[600, 1000, 1400]} sizes="(min-width:900px) 48vw, 92vw" /></div>
+        <figcaption class="fig-credit"><span>Symbolbild</span><span>Foto: Annie Spratt / Unsplash</span></figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">HANDWERK STATT MASCHINE</p>
+        <h2>Jeder Buchstabe frei Hand</h2>
+        <p class="muted measure">Eine Lasergravur entsteht aus einer Datei – bei jedem Stück identisch. Eine Handgravur entsteht in dem Moment, in dem die Künstlerin das Werkzeug führt. Deshalb trägt jede Gravur kleine Unterschiede in Linienstärke und Schwung, so wie eine echte Handschrift.</p>
+        <a class="link-arrow" href="/ratgeber/handgravur-oder-lasergravur/">Handgravur vs. Lasergravur <Icon name="arrow" /></a>
+      </div>
     </div>
   </section>
 

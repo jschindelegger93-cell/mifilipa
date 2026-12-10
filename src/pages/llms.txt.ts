@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     `# ${site.marke}`,
     '',
-    `> ${site.marke} ist ein österreichisches Atelier für handgravierte Glas-Vorratsdosen mit Deckel und Silikondichtung. Jede Dose wird von einer jungen Gravur-Künstlerin von Hand mit einem Wunschnamen oder mit „Mama“, „Oma“, „Opa“ oder „Papa“ graviert. ${site.bedeutung}`,
+    `> ${site.marke} ist ein österreichisches Atelier für kalligrafische Handgravur. Eine junge Gravur-Künstlerin graviert Namen und Worte von Hand. Die erste Kollektion sind Glas-Vorratsdosen mit Deckel und Silikondichtung, graviert mit einem Wunschnamen oder mit „Mama“, „Oma“, „Opa“ oder „Papa“. ${site.bedeutung}`,
     '',
     `- Größen: 13 oz (ca. 380 ml) und 34 oz (ca. 1 Liter), auch als Set`,
     `- Preise: ab ${euro(Math.min(...produkte.map((p) => p.data.preis)))} inkl. Handgravur und MwSt.`,

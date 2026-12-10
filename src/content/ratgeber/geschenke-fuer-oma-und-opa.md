@@ -4,6 +4,8 @@ kurzantwort: Großeltern freuen sich über Geschenke mit Familienbezug und Allta
 kategorie: Geschenkideen
 datum: 2026-12-10
 lesezeit: 4
+bild: ../../assets/img/stock/kalligrafie-hand.jpg
+bildAlt: "Hand schreibt kalligrafisch auf Papier"
 faq:
   - frage: Was schenkt man Großeltern, die nichts brauchen?
     antwort: Etwas, das sie an die Familie erinnert und das sie benutzen – zum Beispiel ein Dosen-Set mit „Oma“ und „Opa“, gefüllt mit Selbstgemachtem.

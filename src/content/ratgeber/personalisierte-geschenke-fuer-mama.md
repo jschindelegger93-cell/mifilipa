@@ -4,8 +4,8 @@ kurzantwort: Die besten personalisierten Geschenke für Mama sind solche, die si
 kategorie: Geschenkideen
 datum: 2026-12-10
 lesezeit: 4
-bild: ../../assets/img/gravur-mama.jpg
-bildAlt: Glas-Vorratsdose mit Handgravur „Mama“
+bild: ../../assets/img/gravur-detail.jpg
+bildAlt: "Kalligrafische Handgravur Mama auf Glas"
 faq:
   - frage: Was schenkt man Mama, die schon alles hat?
     antwort: Etwas Persönliches, das sie täglich benutzt – zum Beispiel eine Dose mit Gravur, gefüllt mit ihrem Lieblingstee oder selbstgebackenen Keksen.

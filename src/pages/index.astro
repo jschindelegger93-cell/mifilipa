@@ -12,6 +12,8 @@ import { getCollection } from 'astro:content';
 import { site, euro, GRAVUREN, MAX_ZEICHEN, SITE_URL } from '../lib/site';
 import heroImg from '../assets/img/gravur-mama.jpg';
 import detailImg from '../assets/img/gravur-detail.jpg';
+import atelierImg from '../assets/img/stock/atelier-werkbank.jpg';
+import briefImg from '../assets/img/stock/feder-brief.jpg';
 
 const produkte = (await getCollection('produkte')).sort((a, b) => a.data.sortierung - b.data.sortierung);
 const ORDER = ['mama', 'oma', 'opa', 'papa', 'hochzeit', 'weihnachten'];
@@ -34,23 +36,23 @@ const schema = [
 ];
 ---
 <Base
-  title="Vorratsdosen mit Gravur – handgraviert mit Namen | Mi Filipa"
-  description="Glas-Vorratsdosen mit Deckel & Silikondichtung, von Hand mit Namen oder Mama, Oma, Opa, Papa graviert. Persönliches Geschenk ab € 24,90."
+  title="Handgravur mit Namen – Atelier Mi Filipa"
+  description="Mi Filipa ist ein Atelier für Handgravur: Namen und Worte, kalligrafisch von Hand graviert. Erste Kollektion: Glasdosen mit Gravur, ab € 24,90."
   schema={schema}
 >
   <!-- HERO -->
   <section class="hero">
     <div class="container hero__grid">
       <div>
-        <p class="eyebrow">HANDGRAVUR · VORRATSDOSEN AUS GLAS</p>
-        <h1>Deine Vorratsdose, <span class="mark">von Hand</span> mit <span class="mark">Namen</span> graviert.</h1>
-        <p class="hero__sub">Glasdosen mit Deckel und Silikondichtung in 13 oz und 34 oz – mit deinem Wunschnamen oder als Mama, Oma, Opa, Papa. Fertig in {site.fertigungszeit}.</p>
+        <p class="eyebrow">ATELIER FÜR HANDGRAVUR</p>
+        <h1>Dein Name,<br /><span class="mark">von Hand</span> <span class="mark">graviert</span>.</h1>
+        <p class="hero__sub">Mi Filipa ist ein Atelier für kalligrafische Handgravur – jeder Buchstabe frei Hand ins Material gezogen. Erste Kollektion: Glasdosen mit deinem Wunschnamen oder als Mama, Oma, Opa, Papa. Fertig in {site.fertigungszeit}.</p>
         <div class="btn-row">
           <a class="btn" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="hero">Jetzt Dose gestalten <Icon name="arrow" /></a>
-          <a class="btn btn--outline" href="/shop/" data-track="cta_click" data-track-pos="hero-2">Einzeldose ab {euro(S.data.preis)}</a>
+          <a class="btn btn--outline" href="/shop/" data-track="cta_click" data-track-pos="hero-2">Kollektion ab {euro(S.data.preis)}</a>
         </div>
         <ul class="checks">
-          <li>Jede Gravur von Hand – jede Dose ein Unikat</li>
+          <li>Jede Gravur von Hand – jedes Stück ein Unikat</li>
           <li>Fertig graviert in {site.fertigungszeit}</li>
           <li>Gratis Versand in Österreich ab € {site.versandfreiAb}</li>
         </ul>
@@ -65,7 +67,7 @@ const schema = [
         </div>
         <div class="float-card float-card--bl">
           <span class="avatar" aria-hidden="true">MF</span>
-          <span><strong>Die Künstlerin</strong>graviert jede Dose persönlich</span>
+          <span><strong>Die Künstlerin</strong>graviert jedes Stück persönlich</span>
         </div>
         <figcaption class="caption"><Icon name="pin" /> Handgravur „Mama“ · Atelier Mi Filipa</figcaption>
       </figure>
@@ -111,7 +113,7 @@ const schema = [
   <!-- ANLÄSSE -->
   <section class="section section--sand" aria-labelledby="anlass-h">
     <div class="container">
-      <SectionHead eyebrow="FÜR WEN IST DEINE DOSE?" title="Ein Geschenk mit Bedeutung" id="anlass-h" intro="Wähle den Anlass – wir zeigen dir passende Größen und Gravuren." center />
+      <SectionHead eyebrow="FÜR WEN IST DEINE DOSE?" title="Eine Gravur mit Bedeutung" id="anlass-h" intro="Wähle den Anlass – wir zeigen dir passende Größen und Gravuren." center />
       <div class="grid grid--6">
         {anlaesse.map((a) => (
           <a class="tile reveal" href={`/geschenke/${a.id}/`} data-track="occasion_click" data-track-pos={a.id}>
@@ -177,7 +179,7 @@ const schema = [
   <!-- PRODUKTE -->
   <section class="section section--white" aria-labelledby="shop-h">
     <div class="container">
-      <SectionHead eyebrow="DER SHOP" title="Handgraviert. Für jeden Tag." id="shop-h" intro="Drei Varianten, eine Handschrift – jede Dose wird nach deiner Bestellung graviert." />
+      <SectionHead eyebrow="ERSTE KOLLEKTION" title="Gravur auf Glas – für jeden Tag" id="shop-h" intro="Den Anfang machen Glasdosen mit Deckel und Silikondichtung: drei Varianten, eine Handschrift. Jedes Stück wird erst nach deiner Bestellung graviert." />
       <div class="grid grid--3">
         {produkte.map((p) => <ProductCard p={p} />)}
       </div>
@@ -187,12 +189,12 @@ const schema = [
   <!-- ABLAUF -->
   <section class="section section--sand" aria-labelledby="ablauf-h">
     <div class="container">
-      <SectionHead eyebrow="SO ENTSTEHT DEINE DOSE" title="Von deinem Namen zur fertigen Gravur" id="ablauf-h" intro="Keine Vorlage, keine Massenware: Deine Dose wird erst graviert, wenn du sie bestellst." center />
+      <SectionHead eyebrow="SO ENTSTEHT DEINE GRAVUR" title="Von deinem Namen zur fertigen Gravur" id="ablauf-h" intro="Keine Vorlage, keine Massenware: Graviert wird erst, wenn du bestellst." center />
       <ol class="steps">
         <li class="step reveal"><span class="step__num">1</span><div><h3>Gestalten</h3><p>Größe wählen, Namen eingeben oder Mama, Oma, Opa, Papa auswählen.</p><span class="step__time"><Icon name="clock" /> ca. 2 Minuten</span></div></li>
         <li class="step reveal"><span class="step__num">2</span><div><h3>Bestätigen</h3><p>Du bekommst eine Bestellbestätigung mit allen Details und den Zahlungsinfos.</p><span class="step__time"><Icon name="clock" /> innerhalb 1 Werktags</span></div></li>
-        <li class="step reveal"><span class="step__num">3</span><div><h3>Gravieren</h3><p>Die Künstlerin graviert deine Dose von Hand – Buchstabe für Buchstabe.</p><span class="step__time"><Icon name="clock" /> {site.fertigungszeit}</span></div></li>
-        <li class="step reveal"><span class="step__num">4</span><div><h3>Auspacken</h3><p>Sicher verpackt kommt deine Dose zu dir oder direkt zur beschenkten Person.</p><span class="step__time"><Icon name="truck" /> 1–3 Werktage Versand (AT)</span></div></li>
+        <li class="step reveal"><span class="step__num">3</span><div><h3>Gravieren</h3><p>Die Künstlerin graviert von Hand – Buchstabe für Buchstabe.</p><span class="step__time"><Icon name="clock" /> {site.fertigungszeit}</span></div></li>
+        <li class="step reveal"><span class="step__num">4</span><div><h3>Auspacken</h3><p>Sicher verpackt kommt dein Stück zu dir oder direkt zur beschenkten Person.</p><span class="step__time"><Icon name="truck" /> 1–3 Werktage Versand (AT)</span></div></li>
       </ol>
     </div>
   </section>
@@ -206,10 +208,10 @@ const schema = [
       <div>
         <SectionHead eyebrow="WARUM HANDGRAVUR?" title="Laser kann jeder. Handschrift nicht." id="warum-h" intro="Die meisten personalisierten Gläser kommen aus der Maschine – jedes gleich. Bei Mi Filipa entsteht jede Gravur von Hand." />
         <div class="args">
-          <div class="arg reveal"><h3>Ein echtes Unikat</h3><p>Kein Schwung gleicht dem anderen. Deine Dose gibt es genau so nur einmal.</p></div>
+          <div class="arg reveal"><h3>Ein echtes Unikat</h3><p>Kein Schwung gleicht dem anderen. Deine Gravur gibt es genau so nur einmal.</p></div>
           <div class="arg reveal"><h3>Bleibt im Glas</h3><p>Die Gravur wird ins Glas eingearbeitet, nicht aufgedruckt – sie kann nicht abblättern.</p></div>
           <div class="arg reveal"><h3>Jeden Tag in Gebrauch</h3><p>Ein Geschenk, das nicht im Schrank verschwindet, sondern in der Küche steht.</p></div>
-          <div class="arg reveal"><h3>Luftdicht & sichtbar</h3><p>Silikondichtung im Deckel, klares Glas: Vorräte bleiben frisch und auf einen Blick sichtbar.</p></div>
+          <div class="arg reveal"><h3>Kalligrafisch</h3><p>Feine Haar- und Schattenstriche wie mit der Feder – nur dauerhaft im Material.</p></div>
         </div>
       </div>
     </div>
@@ -218,17 +220,34 @@ const schema = [
   <!-- KÜNSTLERIN -->
   <section class="section" aria-labelledby="kuenstlerin-h">
     <div class="container split split--rev">
-      <div class="media-frame reveal" style="aspect-ratio:4/5;display:grid;place-items:center;background:var(--sand)">
-        <!-- [PLATZHALTER] Porträt der Künstlerin beim Gravieren, Tageslicht, Hochformat 4:5 -->
-        <p class="center muted small" style="padding:24px;max-width:30ch">[PLATZHALTER] Foto der Künstlerin beim Gravieren · Tageslicht, Hochformat 4:5</p>
-      </div>
+      <figure style="margin:0" class="reveal">
+        <div class="media-frame" style="aspect-ratio:4/5"><Image src={atelierImg} alt="Hände an einer Werkbank voller Werkzeuge bei feiner Handarbeit" widths={[500, 800, 1100]} sizes="(min-width:900px) 45vw, 92vw" /></div>
+        <figcaption class="fig-credit"><span>Symbolbild · Atelier-Fotos folgen</span><span>Foto: Annie Spratt / Unsplash</span></figcaption>
+      </figure>
       <div>
         <p class="eyebrow">DIE KÜNSTLERIN</p>
         <h2 id="kuenstlerin-h">Hinter jeder Gravur steht eine Hand</h2>
-        <blockquote class="quote">„Ich graviere jede Dose so, als wäre sie für meine eigene Familie.“</blockquote>
-        <p class="muted measure">Mi Filipa ist das Atelier einer jungen Gravur-Künstlerin. {site.bedeutung} Der Name steht für das, worum es bei jeder Dose geht: etwas Eigenes, Persönliches, das einem Menschen gehört. [PLATZHALTER: 2–3 Sätze zur Künstlerin – Werdegang, seit wann sie graviert]</p>
+        <blockquote class="quote">„Ich graviere jedes Stück so, als wäre es für meine eigene Familie.“</blockquote>
+        <p class="muted measure">Mi Filipa ist das Atelier einer jungen Gravur-Künstlerin. Keine Maschine, keine Schablone – jeder Schwung entsteht in dem Moment, in dem er ins Material gezogen wird. [PLATZHALTER: 2–3 Sätze zur Künstlerin – Werdegang, seit wann sie graviert]</p>
         <p class="signature" aria-hidden="true">Mi Filipa</p>
         <a class="link-arrow" href="/ueber-mich/">Mehr über mich <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DER NAME -->
+  <section class="section section--white" aria-labelledby="name-h">
+    <div class="container split">
+      <figure style="margin:0" class="reveal">
+        <div class="media-frame" style="aspect-ratio:3/2"><Image src={briefImg} alt="Federkiel, Tintenfass und ein handgeschriebener spanischer Brief „Querido…“ in Schwarz-Weiß" widths={[600, 1000, 1400]} sizes="(min-width:900px) 48vw, 92vw" /></div>
+        <figcaption class="fig-credit"><span>Geschrieben, nicht gedruckt</span><span>Foto: mayte wisniewski / Unsplash</span></figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">DER NAME</p>
+        <p class="name-big" aria-hidden="true">Mi Filipa</p>
+        <h2 id="name-h" style="font-size:var(--fs-h3)">Spanisch für „meine Filipa“</h2>
+        <p class="muted measure">Ein Name macht aus einem Gegenstand etwas Eigenes. Genau darum geht es bei Mi Filipa: Stücke, die nicht irgendwem gehören, sondern <em>meiner</em> Mama, <em>meiner</em> Oma, <em>meiner</em> Lena. Das Monogramm aus M und F ist gezeichnet wie eine Gravur – mit langen, schrägen Linien.</p>
+        <a class="link-arrow" href="/gravur/">Mehr zur Handgravur <Icon name="arrow" /></a>
       </div>
     </div>
   </section>

@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+const a = site.announcement;
+---
+{a.aktiv && a.botschaften.length > 0 && (
+  <div class="announce" data-announce role="region" aria-label="Hinweise">
+    <div class="container announce__inner">
+      <div class="announce__msgs">
+        {a.botschaften.map((b, i) => (
+          <a class="announce__msg" href={b.link} data-track="announcement_click" hidden={i > 0 ? true : undefined}>{b.text}</a>
+        ))}
+      </div>
+      <button class="announce__close" type="button" data-announce-close aria-label="Hinweis schließen"><Icon name="x" /></button>
+    </div>
+  </div>
+)}

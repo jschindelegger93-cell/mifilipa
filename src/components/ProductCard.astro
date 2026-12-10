@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { euro } from '../lib/site';
+import type { CollectionEntry } from 'astro:content';
+interface Props { p: CollectionEntry<'produkte'>; eager?: boolean }
+const { p, eager = false } = Astro.props;
+const d = p.data;
+---
+<article class="card card--hover card--link reveal" data-product data-size={d.groesse} data-price={d.preis} data-sort={d.sortierung} data-anlass={d.anlaesse.join(' ')}>
+  <div class="card__media">
+    {d.badge && <span class="badge">{d.badge}</span>}
+    <Image src={d.bilder[0].src} alt={d.bilder[0].alt} widths={[400, 640, 900]} sizes="(min-width:1024px) 380px, (min-width:768px) 45vw, 92vw" loading={eager ? 'eager' : 'lazy'} />
+  </div>
+  <div class="card__body">
+    <span class="meta">{d.volumen}</span>
+    <h3><a href={`/shop/${p.id}/`}>{d.kurzname}</a></h3>
+    <p class="small muted" style="margin:0">{d.nutzen}</p>
+    <ul class="mini-checks">{d.bullets.map((b) => <li>{b}</li>)}</ul>
+    <div class="card__foot">
+      <div class="price">{euro(d.preis)}{d.preisAlt && <s>{euro(d.preisAlt)}</s>}<small>inkl. MwSt., zzgl. Versand</small></div>
+      <span class="btn btn--sm btn--outline" aria-hidden="true">Gestalten <Icon name="arrow" /></span>
+    </div>
+  </div>
+</article>

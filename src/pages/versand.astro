@@ -1,0 +1,23 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site, euro } from '../lib/site';
+---
+<Legal title="Versand & Rückgabe | Mi Filipa" h1="Versand & Rückgabe" path="/versand/" description="Versandkosten, Lieferzeiten und Rückgabe bei Mi Filipa: Gravur in 3–5 Werktagen, gratis Versand in Österreich ab € 60.">
+  <h2>Lieferzeit</h2>
+  <p>Jede Dose wird nach deiner Bestellung von Hand graviert. Die Fertigung dauert <strong>{site.fertigungszeit}</strong> ab Zahlungseingang. Danach geht dein Paket in den Versand – innerhalb Österreichs meist 1–3 Werktage.</p>
+  <h2>Versandkosten</h2>
+  <table>
+    <thead><tr><th>Land</th><th>Versand</th><th>Versandfrei ab</th></tr></thead>
+    <tbody>
+      <tr><td>Österreich</td><td>{euro(site.versandkosten)}</td><td>€ {site.versandfreiAb}</td></tr>
+      <tr><td>Deutschland</td><td>€ 9,90 [PLATZHALTER]</td><td>–</td></tr>
+    </tbody>
+  </table>
+  <p>[PLATZHALTER: Versanddienstleister, z. B. Österreichische Post, mit Sendungsverfolgung]</p>
+  <h2>Verpackung</h2>
+  <p>Glas ist zerbrechlich – deshalb wird jede Dose bruchsicher verpackt. Auf Wunsch legen wir keine Rechnung mit Preisen bei, wenn die Dose direkt an die beschenkte Person geht.</p>
+  <h2>Rückgabe</h2>
+  <p>Weil jede Dose nach deinen Angaben individuell graviert wird, ist sie nach § 18 Abs. 1 Z 3 FAGG vom Rücktrittsrecht ausgenommen. Bitte prüfe die Schreibweise deiner Gravur deshalb vor dem Absenden.</p>
+  <h2>Beschädigt angekommen?</h2>
+  <p>Kommt eine Dose beschädigt bei dir an, schick innerhalb von 14 Tagen ein Foto an <a href={`mailto:${site.email}`}>{site.email}</a>. Du bekommst kostenlos Ersatz. Deine gesetzlichen Gewährleistungsrechte bleiben unberührt.</p>
+</Legal>

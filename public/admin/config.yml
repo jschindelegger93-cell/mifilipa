@@ -1,0 +1,174 @@
+# Sveltia CMS – Mi Filipa
+# Anmeldung: GitHub-Konto mit Schreibrechten auf das Repo (oder persönlicher Access-Token)
+backend:
+  name: github
+  repo: jschindelegger93-cell/mifilipa
+  branch: main
+  commit_messages:
+    create: "Neu: {{collection}} „{{slug}}“"
+    update: "Update: {{collection}} „{{slug}}“"
+    delete: "Gelöscht: {{collection}} „{{slug}}“"
+
+site_url: https://mifilipa.netlify.app
+display_url: https://mifilipa.netlify.app
+locale: de
+media_folder: src/assets/uploads
+public_folder: ../../assets/uploads
+
+seo_fields: &seo
+  name: seo
+  label: SEO
+  widget: object
+  collapsed: true
+  required: false
+  hint: Leer lassen = automatisch aus Titel/Text
+  fields:
+    - { name: title, label: "SEO-Titel (max. 60 Zeichen)", widget: string, required: false, pattern: ['^.{0,70}$', 'Bitte höchstens 70 Zeichen'] }
+    - { name: description, label: "Meta-Description (max. 155 Zeichen)", widget: text, required: false, pattern: ['^[\s\S]{0,170}$', 'Bitte höchstens 155–170 Zeichen'] }
+    - { name: keyword, label: Fokus-Keyword, widget: string, required: false }
+    - { name: noindex, label: "Nicht in Google anzeigen (noindex)", widget: boolean, default: false, required: false }
+
+faq_fields: &faq
+  name: faq
+  label: FAQ zu diesem Eintrag
+  widget: list
+  required: false
+  fields:
+    - { name: frage, label: Frage, widget: string }
+    - { name: antwort, label: Antwort, widget: text }
+
+collections:
+  - name: produkte
+    label: Produkte
+    label_singular: Produkt
+    folder: src/content/produkte
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    summary: "{{kurzname}} – € {{preis}}"
+    sortable_fields: [sortierung, preis, name]
+    fields:
+      - { name: name, label: Produktname, widget: string }
+      - { name: kurzname, label: Kurzname (Karten, Warenkorb), widget: string }
+      - { name: sortierung, label: Reihenfolge (0 = zuerst), widget: number, value_type: int, default: 10 }
+      - { name: groesse, label: Größe, widget: select, options: [S, L, Set] }
+      - { name: volumen, label: Volumen-Text, widget: string, hint: "z. B. 13 oz · ca. 380 ml" }
+      - { name: preis, label: Preis in € (inkl. MwSt.), widget: number, value_type: float, step: 0.1 }
+      - { name: preisAlt, label: Streichpreis in € (optional), widget: number, value_type: float, required: false }
+      - { name: badge, label: Badge (optional), widget: string, required: false }
+      - { name: nutzen, label: Nutzen-Satz, widget: text }
+      - { name: bullets, label: 3 Vorteile, widget: list, field: { name: b, label: Vorteil, widget: string } }
+      - { name: anlaesse, label: Passende Anlässe, widget: select, multiple: true, options: [mama, oma, opa, papa, name, hochzeit, weihnachten], required: false }
+      - { name: gravurFelder, label: Anzahl Gravuren, widget: select, options: [{ label: "1", value: 1 }, { label: "2 (Set)", value: 2 }], default: 1 }
+      - name: bilder
+        label: Bilder (erstes = Hauptbild)
+        widget: list
+        fields:
+          - { name: src, label: Bild, widget: image }
+          - { name: alt, label: Bildbeschreibung (Alt-Text), widget: string }
+      - name: details
+        label: Details-Tabelle
+        widget: list
+        fields:
+          - { name: label, label: Merkmal, widget: string }
+          - { name: wert, label: Wert, widget: string }
+      - *faq
+      - { name: verfuegbar, label: Bestellbar, widget: boolean, default: true }
+      - *seo
+      - { name: body, label: Beschreibung, widget: markdown }
+
+  - name: anlaesse
+    label: Geschenk-Anlässe
+    label_singular: Anlass
+    folder: src/content/anlaesse
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    summary: "{{titel}}"
+    fields:
+      - { name: titel, label: Titel (Kachel), widget: string }
+      - { name: gravur, label: Beispiel-Gravur, widget: string }
+      - { name: eyebrow, label: Eyebrow (Versalien), widget: string }
+      - { name: h1, label: Überschrift (H1), widget: string }
+      - { name: intro, label: Einleitung (2–3 Sätze, mit Preis), widget: text }
+      - { name: produkt, label: Empfohlenes Produkt (Dateiname), widget: relation, collection: produkte, value_field: "{{slug}}", search_fields: [name], display_fields: [kurzname] }
+      - *faq
+      - *seo
+      - { name: body, label: Text (individuell, kein Duplicate Content), widget: markdown }
+
+  - name: ratgeber
+    label: Ratgeber
+    label_singular: Artikel
+    folder: src/content/ratgeber
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    summary: "{{title}} ({{kategorie}})"
+    sortable_fields: [datum, title]
+    fields:
+      - { name: title, label: Titel, widget: string }
+      - { name: kurzantwort, label: "Kurzantwort (2–3 Sätze, für Google & KI)", widget: text }
+      - { name: kategorie, label: Kategorie, widget: select, options: ["Küche & Vorrat", "Geschenkideen", "Gravur & Pflege"] }
+      - { name: datum, label: Veröffentlicht, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: aktualisiert, label: Zuletzt aktualisiert, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false }
+      - { name: lesezeit, label: Lesezeit (Min.), widget: number, value_type: int, default: 4 }
+      - { name: bild, label: Titelbild, widget: image, required: false }
+      - { name: bildAlt, label: Bildbeschreibung, widget: string, required: false }
+      - *faq
+      - *seo
+      - { name: body, label: Inhalt, widget: markdown }
+
+  - name: einstellungen
+    label: Einstellungen
+    files:
+      - name: settings
+        label: Firmendaten, Versand & Hinweisleiste
+        file: src/data/settings.json
+        fields:
+          - { name: marke, label: Marke, widget: string }
+          - { name: claim, label: Claim, widget: string }
+          - { name: bedeutung, label: Bedeutung des Namens, widget: string }
+          - { name: kuenstlerin, label: Name der Künstlerin (Autorin Ratgeber), widget: string }
+          - { name: ort, label: Ort, widget: string }
+          - { name: land, label: Land (Code), widget: string }
+          - { name: email, label: E-Mail, widget: string }
+          - { name: telefon, label: Telefon, widget: string, required: false }
+          - { name: whatsapp, label: WhatsApp, widget: string, required: false }
+          - { name: instagram, label: Instagram-URL, widget: string }
+          - { name: fertigungszeit, label: Fertigungszeit, widget: string }
+          - { name: versandkosten, label: Versandkosten AT (€), widget: number, value_type: float }
+          - { name: versandfreiAb, label: Versandfrei ab (€), widget: number, value_type: float }
+          - { name: versandLaender, label: Versandländer, widget: string }
+          - name: announcement
+            label: Hinweisleiste oben
+            widget: object
+            fields:
+              - { name: aktiv, label: Anzeigen, widget: boolean }
+              - name: botschaften
+                label: Botschaften (wechseln alle 5 s)
+                widget: list
+                fields:
+                  - { name: text, label: Text, widget: string }
+                  - { name: link, label: Link, widget: string }
+          - name: impressum
+            label: Impressum
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: adresse, label: Adresse, widget: string }
+              - { name: uid, label: UID, widget: string }
+              - { name: gewerbe, label: Gewerbe, widget: string }
+              - { name: behoerde, label: Gewerbebehörde, widget: string }
+      - name: faq
+        label: FAQ (global)
+        file: src/content/faq.json
+        fields:
+          - name: items
+            label: Fragen
+            widget: list
+            root: true
+            fields:
+              - { name: id, label: ID (eindeutig, ohne Leerzeichen), widget: string }
+              - { name: thema, label: Thema, widget: select, options: ["Gravur", "Dosen", "Bestellung & Zahlung", "Versand & Rückgabe"] }
+              - { name: frage, label: Frage, widget: string }
+              - { name: antwort, label: Antwort, widget: text }

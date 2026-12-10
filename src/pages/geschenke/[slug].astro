@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import FaqList from '../../components/FaqList.astro';
+import JarPreview from '../../components/JarPreview.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection, render } from 'astro:content';
+import { site, euro } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getCollection('anlaesse')).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const d = a.data;
+const { Content } = await render(a);
+const produkte = (await getCollection('produkte')).sort((x, y) => x.data.sortierung - y.data.sortierung);
+const haupt = produkte.find((p) => p.id === d.produkt) ?? produkte[0];
+const andere = (await getCollection('anlaesse')).filter((x) => x.id !== a.id);
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Geschenkideen', href: '/geschenke/' }, { name: d.titel, href: `/geschenke/${a.id}/` }];
+const schema = d.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) }] : [];
+const gravParam = encodeURIComponent(d.gravur);
+---
+<Base title={d.seo.title ?? `${d.titel} | Mi Filipa`} description={d.seo.description ?? d.intro} crumbs={crumbs} schema={schema}>
+  <section class="page-hero">
+    <div class="container preview-tool">
+      <div>
+        <Crumbs items={crumbs} />
+        <p class="eyebrow">{d.eyebrow}</p>
+        <h1>{d.h1}</h1>
+        <p class="lead">{d.intro}</p>
+        <div class="btn-row" style="margin-top:20px">
+          <a class="btn" href={`/shop/${haupt.id}/?gravur=${gravParam}`} data-track="cta_click" data-track-pos={`anlass-${a.id}`}>„{d.gravur}“ gestalten <Icon name="arrow" /></a>
+          <a class="btn btn--outline" href="/shop/">Alle Größen</a>
+        </div>
+        <ul class="checks small" style="margin-top:22px"><li>Von Hand graviert</li><li>Fertig in {site.fertigungszeit}</li><li>Ab {euro(24.9)}</li></ul>
+      </div>
+      <div><JarPreview id={`jar-${a.id}`} text={d.gravur} label={`Vorschau: Glasdose mit Gravur „${d.gravur}“`} /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow"><div class="prose"><Content /></div></div>
+  </section>
+  <section class="section section--white">
+    <div class="container">
+      <SectionHead eyebrow="PASSENDE DOSEN" title={`Unsere Empfehlung: ${haupt.data.kurzname}`} />
+      <div class="grid grid--3">{[haupt, ...produkte.filter((p) => p.id !== haupt.id)].map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+  {d.faq.length > 0 && (
+    <section class="section section--sand">
+      <div class="container narrow">
+        <SectionHead eyebrow="FRAGEN" title="Gut zu wissen" center />
+        <FaqList items={d.faq} open={0} />
+      </div>
+    </section>
+  )}
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="WEITERE ANLÄSSE" title="Noch jemand auf der Liste?" />
+      <div class="grid grid--6">{andere.map((x) => <a class="tile" href={`/geschenke/${x.id}/`}><span class="tile__script">{x.data.gravur}</span><span class="tile__label">{x.data.titel} <Icon name="arrow" /></span></a>)}</div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

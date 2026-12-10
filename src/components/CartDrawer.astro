@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__bg" data-cart-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <h2 id="drawer-title">Warenkorb</h2>
+      <button class="icon-btn" type="button" data-cart-close aria-label="Warenkorb schließen"><Icon name="x" /></button>
+    </div>
+    <div class="drawer__body" data-cart-lines></div>
+    <div class="drawer__foot" data-cart-foot>
+      <p class="xs muted" data-ship-msg style="margin:0"></p>
+      <div class="ship-bar" aria-hidden="true"><span data-ship-bar style="width:0"></span></div>
+      <div class="totals"><div class="total"><span>Zwischensumme</span><span data-cart-subtotal>€ 0,00</span></div></div>
+      <a class="btn btn--block" href="/warenkorb/" data-track="checkout_start">Zur Kasse <Icon name="arrow" /></a>
+      <button class="link-arrow" type="button" data-cart-close style="justify-content:center;border:0;background:none;cursor:pointer">Weiter einkaufen</button>
+    </div>
+  </aside>
+</div>

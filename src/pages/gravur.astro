@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FaqList from '../components/FaqList.astro';
+import JarPreview from '../components/JarPreview.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { site, GRAVUREN, MAX_ZEICHEN } from '../lib/site';
+import detail from '../assets/img/gravur-detail.jpg';
+const faq = (await getCollection('faq')).filter((f) => f.data.thema === 'Gravur').map((f) => f.data);
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Die Gravur', href: '/gravur/' }];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'HowTo', name: 'So entsteht eine handgravierte Vorratsdose', step: ['Gravur gestalten', 'Bestellung bestätigen', 'Handgravur im Atelier', 'Versand'].map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) },
+];
+---
+<Base title="Die Handgravur – so entsteht deine Dose | Mi Filipa" description="Jede Mi-Filipa-Dose wird von Hand graviert: kalligrafisch, dauerhaft im Glas, jede ein Unikat. So läuft es ab – von der Bestellung bis zur fertigen Gravur." crumbs={crumbs} schema={schema}>
+  <section class="page-hero">
+    <div class="container split">
+      <div>
+        <Crumbs items={crumbs} />
+        <p class="eyebrow">DIE GRAVUR</p>
+        <h1>Jede Gravur entsteht <span class="mark">von Hand</span>.</h1>
+        <p class="lead">Bei Mi Filipa graviert eine junge Künstlerin jede Dose persönlich – mit kalligrafischem Schwung, direkt ins Glas. Kein Laser, keine Schablone, keine zwei gleichen Stücke.</p>
+        <a class="btn" href="/shop/set-s-und-l/" style="margin-top:12px">Dose gestalten <Icon name="arrow" /></a>
+      </div>
+      <figure style="margin:0">
+        <div class="media-frame" style="aspect-ratio:6/5"><Image src={detail} alt="Kalligrafische Handgravur „Mama“ auf einer Glasdose" widths={[500, 800, 1100]} sizes="(min-width:900px) 45vw, 92vw" loading="eager" /></div>
+        <figcaption class="caption"><Icon name="pin" /> Detail einer Handgravur · Atelier Mi Filipa</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="DER ABLAUF" title="Von deinem Namen zur fertigen Dose" center />
+      <ol class="steps">
+        <li class="step reveal"><span class="step__num">1</span><div><h3>Gestalten</h3><p>Du wählst Größe und Gravur: einen Namen bis {MAX_ZEICHEN} Zeichen oder Mama, Oma, Opa, Papa.</p><span class="step__time"><Icon name="clock" /> ca. 2 Minuten</span></div></li>
+        <li class="step reveal"><span class="step__num">2</span><div><h3>Bestätigen</h3><p>Du bekommst eine Bestätigung mit Zahlungsinfos. Bei Unklarheiten zur Schreibweise fragen wir nach.</p><span class="step__time"><Icon name="clock" /> innerhalb 1 Werktags</span></div></li>
+        <li class="step reveal"><span class="step__num">3</span><div><h3>Gravieren</h3><p>Die Künstlerin zeichnet die Buchstaben frei Hand ins Glas – in kalligrafischer Schreibschrift.</p><span class="step__time"><Icon name="clock" /> {site.fertigungszeit}</span></div></li>
+        <li class="step reveal"><span class="step__num">4</span><div><h3>Versand</h3><p>Die Dose wird kontrolliert, gereinigt und bruchsicher verpackt.</p><span class="step__time"><Icon name="truck" /> 1–3 Werktage (AT)</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container preview-tool" data-preview-tool>
+      <div>
+        <SectionHead eyebrow="DER SCHRIFTSTIL" title="Kalligrafisch, mit Schwung" intro="Die Gravur folgt einer klassischen Schreibschrift mit feinen Haar- und Schattenstrichen. Probier aus, wie dein Name wirkt." />
+        <div class="field"><label for="gp-name">Name ausprobieren</label><input class="input" id="gp-name" type="text" maxlength={MAX_ZEICHEN} data-preview-input placeholder="z. B. Filipa" /></div>
+        <div class="chips">{GRAVUREN.map((g) => <button class="chip chip--script" type="button" data-preview-chip={g} aria-pressed="false">{g}</button>)}</div>
+        <a class="btn" style="margin-top:24px" href="/shop/set-s-und-l/" data-preview-cta>So gravieren lassen <Icon name="arrow" /></a>
+      </div>
+      <div><JarPreview id="gp-jar" text="Filipa" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="WAS MÖGLICH IST" title="Deine Gravur – die Regeln" />
+      <div class="grid grid--3">
+        <div class="card reveal"><div class="card__body"><span class="ic-wrap"><Icon name="pen" /></span><h3>Bis {MAX_ZEICHEN} Zeichen</h3><p class="small muted">Vornamen, Kosenamen, Familiennamen oder kurze Wörter. Umlaute und Bindestrich sind möglich.</p></div></div>
+        <div class="card reveal"><div class="card__body"><span class="ic-wrap"><Icon name="heart" /></span><h3>Mama, Oma, Opa, Papa</h3><p class="small muted">Die Klassiker mit einem Klick – auch kombiniert, etwa „Oma Gerti“.</p></div></div>
+        <div class="card reveal"><div class="card__body"><span class="ic-wrap"><Icon name="sparkle" /></span><h3>Sonderwünsche</h3><p class="small muted">Längere Texte, Daten oder Stückzahlen für Hochzeiten? <a href="/kontakt/">Frag einfach an</a>.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container narrow">
+      <SectionHead eyebrow="FRAGEN ZUR GRAVUR" title="Gut zu wissen" center />
+      <FaqList items={faq} open={0} />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

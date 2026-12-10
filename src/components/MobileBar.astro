@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+---
+<nav class="mbar" data-mbar aria-label="Schnellzugriff">
+  <a href="/shop/" data-track="mbar_shop"><Icon name="jar" />Shop</a>
+  <button type="button" data-cart-open data-track="mbar_cart"><Icon name="bag" />Warenkorb</button>
+  <a class="mbar__cta" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="mbar"><Icon name="pen" />Gestalten</a>
+</nav>

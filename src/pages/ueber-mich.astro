@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Logo from '../components/Logo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../lib/site';
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Über mich', href: '/ueber-mich/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Über Mi Filipa', about: { '@type': 'Person', name: site.kuenstlerin, jobTitle: 'Gravur-Künstlerin', worksFor: { '@type': 'Organization', name: site.marke } } }];
+---
+<Base title="Über mich – die Künstlerin hinter Mi Filipa" description="Mi Filipa heißt „meine Filipa“: das Atelier einer jungen Gravur-Künstlerin, die Vorratsdosen von Hand mit Namen graviert." crumbs={crumbs} schema={schema}>
+  <section class="page-hero">
+    <div class="container split">
+      <div>
+        <Crumbs items={crumbs} />
+        <p class="eyebrow">ÜBER MICH</p>
+        <h1>Mi Filipa – <span class="mark">meine</span> Filipa</h1>
+        <p class="lead">{site.bedeutung} Für mich steht der Name für das, was eine gravierte Dose ausmacht: Sie gehört jemandem. Sie trägt einen Namen. Sie ist nicht irgendeine Dose, sondern <em>meine</em>.</p>
+      </div>
+      <div class="media-frame" style="aspect-ratio:1/1;display:grid;place-items:center;background:var(--ink);color:var(--paper)">
+        <Logo class="brand__mono" />
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow prose">
+      <h2>Wer ich bin</h2>
+      <p>[PLATZHALTER: Name, Alter/„junge Künstlerin aus …“, wie du zur Gravur gekommen bist, Ausbildung oder Herkunft der Technik.]</p>
+      <h2>Warum von Hand?</h2>
+      <p>Ein Laser kann in Sekunden hundert gleiche Gläser beschriften. Ich mag es lieber anders: Jeder Buchstabe entsteht in dem Moment, in dem ich ihn ins Glas ziehe. Deshalb sieht keine Gravur aus wie die andere – genau wie keine Handschrift der anderen gleicht.</p>
+      <h2>Warum Vorratsdosen?</h2>
+      <p>Weil sie benutzt werden. Eine Dose mit „Mama“ oder „Oma“ steht jeden Tag in der Küche, wird geöffnet, nachgefüllt, weitergegeben. Ein Geschenk, das nicht im Schrank verschwindet.</p>
+      <h2>Mein Monogramm</h2>
+      <p>Das Logo von Mi Filipa ist ein kalligrafisches Monogramm aus den Buchstaben M und F – gezeichnet wie eine Gravur, mit langen, schrägen Linien. Es steht für die Handschrift, die in jeder Dose steckt.</p>
+      <p class="signature" aria-hidden="true">Mi Filipa</p>
+    </div>
+  </section>
+  <section class="section section--sand">
+    <div class="container">
+      <div class="grid grid--3">
+        <div class="card"><div class="card__body"><span class="ic-wrap"><Icon name="hand" /></span><h3>Handarbeit</h3><p class="small muted">Jede Gravur entsteht persönlich im Atelier – ohne Maschine.</p></div></div>
+        <div class="card"><div class="card__body"><span class="ic-wrap"><Icon name="leaf" /></span><h3>Langlebig</h3><p class="small muted">Glas statt Plastik: Dosen, die Jahre in der Küche bleiben.</p></div></div>
+        <div class="card"><div class="card__body"><span class="ic-wrap"><Icon name="heart" /></span><h3>Persönlich</h3><p class="small muted">Bei Fragen zur Schreibweise melde ich mich, bevor ich graviere.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

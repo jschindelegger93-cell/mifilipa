@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props { post: CollectionEntry<'ratgeber'> }
+const { post } = Astro.props;
+const d = post.data;
+---
+<article class="card card--hover card--link post-card reveal">
+  <div class="card__media">
+    {d.bild ? <Image src={d.bild} alt={d.bildAlt ?? ''} widths={[400, 700]} sizes="(min-width:1024px) 380px, 92vw" /> : <div class="post-card__ph" aria-hidden="true">{d.kategorie.split(' ')[0]}</div>}
+  </div>
+  <div class="card__body">
+    <span class="meta">{d.kategorie} · {d.lesezeit} Min.</span>
+    <h3 style="font-size:1.5rem"><a href={`/ratgeber/${post.id}/`}>{d.title}</a></h3>
+    <p class="small muted" style="margin:0">{d.kurzantwort.slice(0, 140)}…</p>
+    <div class="card__foot"><span class="link-arrow">Weiterlesen <Icon name="arrow" /></span></div>
+  </div>
+</article>

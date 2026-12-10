@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site } from '../lib/site';
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Warenkorb & Kasse', href: '/warenkorb/' }];
+---
+<Base title="Warenkorb & Kasse | Mi Filipa" description="Deine handgravierten Vorratsdosen im Überblick – Bestellung absenden, Bestätigung mit Zahlungsinfos innerhalb eines Werktags." noindex crumbs={crumbs} bodyClass="no-mbar">
+  <section class="page-hero" style="padding-bottom:16px">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <h1>Warenkorb & Kasse</h1>
+      <p class="lead">Prüfe deine Gravuren, gib deine Adresse ein und sende die Bestellung ab. Du zahlst erst nach der Bestellbestätigung.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="empty panel" data-checkout-empty hidden>
+        <p class="script" style="font-size:3rem;margin:0">Noch leer</p>
+        <p class="muted">Dein Warenkorb ist leer. Gestalte zuerst deine Dose.</p>
+        <a class="btn" href="/shop/">Zum Shop <Icon name="arrow" /></a>
+      </div>
+
+      <div class="checkout" data-checkout>
+        <form class="panel" name="bestellung" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="firma-website" data-order-form novalidate>
+          <input type="hidden" name="form-name" value="bestellung" />
+          <input type="hidden" name="bestellung" data-order-field />
+          <input type="hidden" name="summe" data-sum-field />
+          <input type="hidden" name="bestellnummer" data-no-field />
+          <input type="hidden" name="quelle" data-source-field />
+          <p class="hp"><label>Nicht ausfüllen <input name="firma-website" tabindex="-1" autocomplete="off" /></label></p>
+
+          <h2>1. Kontakt</h2>
+          <div class="form-grid form-grid--2">
+            <div class="field"><label for="vorname">Vorname *</label><input class="input" id="vorname" name="vorname" autocomplete="given-name" required /><span class="field__error" aria-live="polite"></span></div>
+            <div class="field"><label for="nachname">Nachname *</label><input class="input" id="nachname" name="nachname" autocomplete="family-name" required /><span class="field__error" aria-live="polite"></span></div>
+          </div>
+          <div class="form-grid form-grid--2">
+            <div class="field"><label for="email">E-Mail *</label><input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" required /><span class="field__error" aria-live="polite"></span></div>
+            <div class="field"><label for="telefon">Telefon <span class="muted">(optional)</span></label><input class="input" id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" /></div>
+          </div>
+
+          <h2 style="margin-top:20px">2. Lieferadresse</h2>
+          <div class="field"><label for="strasse">Straße und Hausnummer *</label><input class="input" id="strasse" name="strasse" autocomplete="street-address" required /><span class="field__error" aria-live="polite"></span></div>
+          <div class="form-grid form-grid--plz">
+            <div class="field"><label for="plz">PLZ *</label><input class="input" id="plz" name="plz" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{4,5}" /><span class="field__error" aria-live="polite"></span></div>
+            <div class="field"><label for="ort">Ort *</label><input class="input" id="ort" name="ort" autocomplete="address-level2" required /><span class="field__error" aria-live="polite"></span></div>
+          </div>
+          <div class="field"><label for="land">Land</label>
+            <select class="select" id="land" name="land" autocomplete="country" data-country>
+              <option value="AT">Österreich</option>
+              <option value="DE">Deutschland</option>
+            </select>
+          </div>
+          <label class="check" style="margin-bottom:18px"><input type="checkbox" name="geschenk" value="ja" /> Das ist ein Geschenk – bitte keine Preise beilegen</label>
+          <div class="field"><label for="bemerkung">Anmerkung zur Gravur <span class="muted">(optional)</span></label><textarea class="textarea" id="bemerkung" name="bemerkung" placeholder="z. B. Schreibweise, Wunschtermin, Grußtext"></textarea></div>
+
+          <h2 style="margin-top:20px">3. Bezahlung</h2>
+          <div class="notice" style="margin-bottom:20px"><Icon name="info" /><p style="margin:0">Du bezahlst <strong>per Überweisung nach der Bestellbestätigung</strong> (innerhalb eines Werktags per E-Mail). Graviert wird nach Zahlungseingang. [PLATZHALTER: PayPal/Karte, sobald angebunden]</p></div>
+          <input type="hidden" name="zahlungsart" value="Überweisung nach Bestätigung" />
+          <label class="check"><input type="checkbox" name="agb" value="akzeptiert" required /> <span>Ich akzeptiere die <a href="/agb/" target="_blank">AGB</a> und habe die <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a> gelesen. Mir ist bewusst, dass personalisierte Ware vom Rücktrittsrecht ausgenommen ist (§ 18 FAGG). *</span></label>
+          <span class="field__error" data-agb-error aria-live="polite"></span>
+          <div class="field__error" data-form-error aria-live="assertive" style="margin-top:12px"></div>
+          <button class="btn btn--block" type="submit" style="margin-top:16px" data-submit>Zahlungspflichtig bestellen <Icon name="arrow" /></button>
+          <p class="secure"><Icon name="lock" /> SSL-verschlüsselt · DSGVO-konform</p>
+        </form>
+
+        <aside class="checkout__summary panel" aria-labelledby="sum-h">
+          <h2 id="sum-h">Deine Bestellung</h2>
+          <div data-checkout-lines></div>
+          <div class="totals" style="margin-top:16px">
+            <div><span>Zwischensumme</span><span data-co-sub>€ 0,00</span></div>
+            <div><span>Versand</span><span data-co-ship>€ 0,00</span></div>
+            <div class="total"><span>Gesamt</span><span data-co-total>€ 0,00</span></div>
+          </div>
+          <p class="xs muted" style="margin-top:8px">inkl. MwSt. · Fertigung {site.fertigungszeit} + Versand</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { cart, euro } from '../scripts/cart';
+  import { lineHTML } from '../scripts/main';
+  import { track } from '../scripts/tracking';
+
+  const wrap = document.querySelector<HTMLElement>('[data-checkout]')!;
+  const emptyBox = document.querySelector<HTMLElement>('[data-checkout-empty]')!;
+  const lines = document.querySelector<HTMLElement>('[data-checkout-lines]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-order-form]')!;
+  const country = form.querySelector<HTMLSelectElement>('[data-country]')!;
+
+  const render = () => {
+    const items = cart.items();
+    wrap.hidden = !items.length;
+    emptyBox.hidden = !!items.length;
+    lines.innerHTML = items.map((i) => lineHTML(i)).join('');
+    lines.querySelectorAll<HTMLElement>('[data-key]').forEach((row) => {
+      const key = row.dataset.key!;
+      row.querySelectorAll<HTMLButtonElement>('[data-qty]').forEach((b) => b.addEventListener('click', () => cart.change(key, Number(b.dataset.qty))));
+      row.querySelector<HTMLInputElement>('[data-qty-input]')?.addEventListener('change', (e) => cart.setQty(key, Number((e.target as HTMLInputElement).value) || 1));
+      row.querySelector('[data-remove]')?.addEventListener('click', () => cart.remove(key));
+    });
+    const sub = cart.subtotal();
+    const ship = cart.shipping(country.value);
+    document.querySelector('[data-co-sub]')!.textContent = euro(sub);
+    document.querySelector('[data-co-ship]')!.textContent = ship ? euro(ship) : 'gratis';
+    document.querySelector('[data-co-total]')!.textContent = euro(sub + ship);
+  };
+  document.addEventListener('cart:render', render);
+  country.addEventListener('change', render);
+  render();
+  if (cart.items().length) track('begin_checkout', { value: cart.subtotal() });
+
+  const showErr = (input: HTMLInputElement, msg: string) => {
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    const err = input.closest('.field')?.querySelector('.field__error');
+    if (err) err.textContent = msg;
+  };
+  const validate = () => {
+    let first: HTMLElement | null = null;
+    form.querySelectorAll<HTMLInputElement>('input[required]:not([type="checkbox"])').forEach((i) => {
+      let msg = '';
+      if (!i.value.trim()) msg = 'Bitte ausfüllen.';
+      else if (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)) msg = 'Bitte eine gültige E-Mail-Adresse eingeben.';
+      else if (i.name === 'plz' && !/^\d{4,5}$/.test(i.value.trim())) msg = 'Bitte eine gültige PLZ eingeben.';
+      showErr(i, msg);
+      if (msg && !first) first = i;
+    });
+    const agb = form.querySelector<HTMLInputElement>('[name="agb"]')!;
+    form.querySelector('[data-agb-error]')!.textContent = agb.checked ? '' : 'Bitte bestätige die AGB.';
+    if (!agb.checked && !first) first = agb;
+    (first as HTMLElement | null)?.focus();
+    return !first;
+  };
+  form.querySelectorAll<HTMLInputElement>('input[required]').forEach((i) => i.addEventListener('blur', () => { if (i.getAttribute('aria-invalid') === 'true') validate(); }));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    const items = cart.items();
+    if (!items.length) return;
+    const no = 'MF-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const sub = cart.subtotal();
+    const ship = cart.shipping(country.value);
+    form.querySelector<HTMLInputElement>('[data-order-field]')!.value = items.map((i) => `${i.qty} × ${i.name} – Gravur: ${i.gravuren.join(' / ')} – ${euro(i.preis * i.qty)}`).join('\n');
+    form.querySelector<HTMLInputElement>('[data-sum-field]')!.value = `Zwischensumme ${euro(sub)} · Versand ${euro(ship)} · Gesamt ${euro(sub + ship)}`;
+    form.querySelector<HTMLInputElement>('[data-no-field]')!.value = no;
+    form.querySelector<HTMLInputElement>('[data-source-field]')!.value = new URLSearchParams(location.search).get('source') || document.referrer || 'direkt';
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    btn.disabled = true;
+    btn.textContent = 'Wird gesendet …';
+    try {
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      if (!res.ok) throw new Error(String(res.status));
+      track('purchase', { transaction_id: no, value: sub + ship, currency: 'EUR' });
+      try { sessionStorage.setItem('mf_last_order', JSON.stringify({ no, email: form.email.value, total: euro(sub + ship) })); } catch { /* */ }
+      cart.clear();
+      location.href = `/danke/?bestellung=${encodeURIComponent(no)}`;
+    } catch {
+      form.querySelector('[data-form-error]')!.textContent = 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib an hallo@mifilipa.at.';
+      btn.disabled = false;
+      btn.textContent = 'Zahlungspflichtig bestellen';
+    }
+  });
+</script>

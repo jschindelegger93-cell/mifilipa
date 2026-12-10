@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site } from '../lib/site';
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Kontakt', href: '/kontakt/' }];
+---
+<Base title="Kontakt & Sonderwünsche | Mi Filipa" description="Fragen, Sonderwünsche oder größere Stückzahlen für Hochzeit und Firmen? Schreib Mi Filipa – Antwort innerhalb eines Werktags." crumbs={crumbs}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">KONTAKT</p>
+      <h1>Schreib mir</h1>
+      <p class="lead">Ob Frage zur Gravur, längerer Wunschtext oder Gastgeschenke für eure Hochzeit – ich antworte innerhalb eines Werktags.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:16px">
+    <div class="container checkout">
+      <form class="panel" name="kontakt" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="firma-website" data-contact-form>
+        <input type="hidden" name="form-name" value="kontakt" />
+        <p class="hp"><label>Nicht ausfüllen <input name="firma-website" tabindex="-1" autocomplete="off" /></label></p>
+        <fieldset style="border:0;padding:0;margin:0 0 18px">
+          <legend class="label" style="font-weight:600;font-size:var(--fs-s);margin-bottom:10px">Worum geht es?</legend>
+          <div class="chips">
+            {['Frage zur Gravur', 'Sonderwunsch', 'Hochzeit & Mengen', 'Bestellung', 'Sonstiges'].map((t, i) => (
+              <label class="chip"><input type="radio" name="anliegen" value={t} checked={i === 0} class="sr-only" />{t}</label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="form-grid form-grid--2">
+          <div class="field"><label for="k-name">Name *</label><input class="input" id="k-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="k-email">E-Mail *</label><input class="input" id="k-email" name="email" type="email" autocomplete="email" inputmode="email" required /></div>
+        </div>
+        <div class="field"><label for="k-msg">Nachricht *</label><textarea class="textarea" id="k-msg" name="nachricht" required placeholder="z. B. Wunschtext, Stückzahl, Termin"></textarea></div>
+        <label class="check" style="margin-bottom:20px"><input type="checkbox" name="datenschutz" value="ok" required /> <span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Beantwortung gespeichert werden. *</span></label>
+        <button class="btn btn--block" type="submit" data-track="contact_submit">Nachricht senden <Icon name="arrow" /></button>
+        <p class="secure"><Icon name="lock" /> SSL-verschlüsselt · DSGVO-konform</p>
+      </form>
+      <aside class="panel">
+        <span class="avatar" style="width:64px;height:64px;font-size:1.8rem;margin-bottom:16px" aria-hidden="true">MF</span>
+        <h2>Mi Filipa</h2>
+        <p class="muted">Atelier für Handgravur · {site.ort}</p>
+        <ul class="checks small" style="margin:18px 0">
+          <li>Antwort innerhalb eines Werktags</li>
+          <li>Sonderwünsche nach Absprache</li>
+          <li>Mengenangebote für Hochzeiten & Firmen</li>
+        </ul>
+        <p><a class="link-arrow" href={`mailto:${site.email}`} data-track="email_click"><Icon name="mail" /> {site.email}</a></p>
+        <p><a class="link-arrow" href={site.instagram} target="_blank" rel="noopener" data-track="instagram_click"><Icon name="insta" /> Instagram [PLATZHALTER: Handle]</a></p>
+      </aside>
+    </div>
+  </section>
+</Base>
+<script>
+  import { track } from '../scripts/tracking';
+  const f = document.querySelector<HTMLFormElement>('[data-contact-form]')!;
+  f.querySelectorAll<HTMLInputElement>('input[name="anliegen"]').forEach((r) => {
+    const sync = () => f.querySelectorAll<HTMLInputElement>('input[name="anliegen"]').forEach((x) => x.parentElement!.classList.toggle('is-active', x.checked));
+    r.addEventListener('change', sync); sync();
+  });
+  f.addEventListener('submit', async (e) => {
+    if (!f.checkValidity()) return;
+    e.preventDefault();
+    try {
+      const body = new URLSearchParams(new FormData(f) as unknown as Record<string, string>).toString();
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      if (!res.ok) throw new Error();
+      track('generate_lead', { form: 'kontakt' });
+      location.href = '/danke/';
+    } catch { f.submit(); }
+  });
+</script>

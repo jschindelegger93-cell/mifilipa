@@ -1,0 +1,11 @@
+---
+interface Props { eyebrow: string; title: string; intro?: string; center?: boolean; id?: string; tag?: 'h1' | 'h2' }
+const { eyebrow, title, intro, center = false, id, tag = 'h2' } = Astro.props;
+const H = tag;
+---
+<div class:list={['head', 'reveal', { center }]}>
+  <p class="eyebrow">{eyebrow}</p>
+  <H id={id} set:html={title} />
+  {intro && <p>{intro}</p>}
+  <slot />
+</div>

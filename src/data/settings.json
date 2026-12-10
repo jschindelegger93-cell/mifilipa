@@ -1,0 +1,31 @@
+{
+  "marke": "Mi Filipa",
+  "claim": "Handgravierte Vorratsdosen mit deinem Namen",
+  "bedeutung": "„Mi Filipa“ heißt auf Spanisch „meine Filipa“.",
+  "kuenstlerin": "[Name der Künstlerin]",
+  "ort": "[Ort], Österreich",
+  "land": "AT",
+  "email": "hallo@mifilipa.at",
+  "telefon": "",
+  "whatsapp": "",
+  "instagram": "https://www.instagram.com/",
+  "fertigungszeit": "3–5 Werktage",
+  "versandkosten": 5.9,
+  "versandfreiAb": 60,
+  "versandLaender": "Österreich und Deutschland",
+  "announcement": {
+    "aktiv": true,
+    "botschaften": [
+      { "text": "Jede Gravur von Hand – jede Dose ein Unikat", "link": "/gravur/" },
+      { "text": "Gratis Versand ab € 60 innerhalb Österreichs", "link": "/versand/" },
+      { "text": "Gravur in 3–5 Werktagen fertig", "link": "/gravur/" }
+    ]
+  },
+  "impressum": {
+    "name": "[Vor- und Nachname]",
+    "adresse": "[Straße Nr., PLZ Ort]",
+    "uid": "[UID, falls vorhanden]",
+    "gewerbe": "[Gewerbewortlaut / Kunsthandwerk]",
+    "behoerde": "[zuständige Bezirkshauptmannschaft / Magistrat]"
+  }
+}

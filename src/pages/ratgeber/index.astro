@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('ratgeber')).sort((a, b) => +b.data.datum - +a.data.datum);
+const kats = ['Küche & Vorrat', 'Geschenkideen', 'Gravur & Pflege'] as const;
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Ratgeber', href: '/ratgeber/' }];
+---
+<Base title="Ratgeber: Vorräte, Gravur & Geschenkideen | Mi Filipa" description="Tipps rund um Vorratsdosen aus Glas, Lebensmittel lagern, Gravuren pflegen und persönliche Geschenkideen – verständlich erklärt." crumbs={crumbs}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">RATGEBER</p>
+      <h1>Wissen für Küche, Vorrat & Geschenke</h1>
+      <p class="lead">{posts.length} Artikel – vom richtigen Lagern über die Pflege gravierter Gläser bis zur passenden Geschenkidee.</p>
+    </div>
+  </section>
+  {kats.map((k) => (
+    <section class="section" style="padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(24px,4vw,48px)" aria-labelledby={`k-${k.length}`}>
+      <div class="container">
+        <h2 id={`k-${k.length}`} style="font-size:var(--fs-h3)">{k}</h2>
+        <div class="grid grid--3">{posts.filter((p) => p.data.kategorie === k).map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  ))}
+  <CtaBand />
+</Base>

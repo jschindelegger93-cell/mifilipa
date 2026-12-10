@@ -1,0 +1,11 @@
+---
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+interface Props { title: string; h1: string; description: string; path: string; noindex?: boolean }
+const { title, h1, description, path, noindex = false } = Astro.props;
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: h1, href: path }];
+---
+<Base title={title} description={description} crumbs={crumbs} noindex={noindex}>
+  <section class="page-hero"><div class="container narrow"><Crumbs items={crumbs} /><h1>{h1}</h1></div></section>
+  <section class="section" style="padding-top:0"><div class="container narrow prose"><slot /></div></section>
+</Base>

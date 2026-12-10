@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+---
+<Base title="Danke für deine Bestellung | Mi Filipa" description="Deine Bestellung ist eingegangen. Du bekommst innerhalb eines Werktags eine Bestätigung mit den Zahlungsinfos." noindex bodyClass="no-mbar">
+  <section class="section">
+    <div class="container narrow" style="text-align:center">
+      <span class="avatar" style="width:72px;height:72px;font-size:2rem;margin:0 auto 22px" aria-hidden="true">MF</span>
+      <p class="eyebrow" style="justify-content:center">DANKE!</p>
+      <h1 style="font-size:clamp(2.2rem,1.6rem+2.4vw,3.6rem)">Deine Nachricht ist angekommen.</h1>
+      <p class="lead" style="margin-inline:auto;font-size:var(--fs-l)" data-thanks-text>Die Künstlerin meldet sich persönlich innerhalb eines Werktags bei dir.</p>
+      <p class="small muted" data-order-no></p>
+    </div>
+    <div class="container" style="max-width:900px;margin-top:40px">
+      <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <li class="step"><span class="step__num">1</span><div><h3>Bestätigung</h3><p>Du bekommst eine E-Mail mit deinen Gravuren und den Zahlungsinfos.</p><span class="step__time"><Icon name="clock" /> innerhalb 1 Werktags</span></div></li>
+        <li class="step"><span class="step__num">2</span><div><h3>Gravur</h3><p>Nach Zahlungseingang wird deine Dose von Hand graviert.</p><span class="step__time"><Icon name="clock" /> {site.fertigungszeit}</span></div></li>
+        <li class="step"><span class="step__num">3</span><div><h3>Versand</h3><p>Sicher verpackt geht deine Dose auf die Reise.</p><span class="step__time"><Icon name="truck" /> 1–3 Werktage (AT)</span></div></li>
+      </ol>
+      <div class="btn-row" style="justify-content:center;margin-top:40px">
+        <a class="btn" href="/shop/">Weiter stöbern <Icon name="arrow" /></a>
+        <a class="btn btn--outline" href="/faq/">Fragen & Antworten</a>
+      </div>
+      <p class="center small muted" style="text-align:center;margin-top:24px">Etwas vergessen oder eine Frage? Schreib an <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  const no = new URLSearchParams(location.search).get('bestellung');
+  if (no) {
+    document.querySelector('[data-order-no]')!.textContent = `Deine Bestellnummer: ${no}`;
+    document.querySelector('h1')!.textContent = 'Danke für deine Bestellung!';
+  }
+</script>

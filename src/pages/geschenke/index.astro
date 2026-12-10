@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+const ORDER = ['mama', 'oma', 'opa', 'papa', 'hochzeit', 'weihnachten'];
+const anlaesse = (await getCollection('anlaesse')).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const posts = (await getCollection('ratgeber')).filter((p) => p.data.kategorie === 'Geschenkideen');
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Geschenkideen', href: '/geschenke/' }];
+---
+<Base title="Personalisierte Geschenke mit Gravur – Ideen | Mi Filipa" description="Persönliche Geschenkideen mit Handgravur: für Mama, Oma, Opa, Papa, zur Hochzeit oder zu Weihnachten. Glas-Vorratsdosen mit Namen ab € 24,90." crumbs={crumbs}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">GESCHENKIDEEN</p>
+      <h1>Geschenke, die in der Küche bleiben</h1>
+      <p class="lead">Eine handgravierte Vorratsdose wird jeden Tag benutzt – und erinnert jedes Mal an dich. Wähle den Anlass:</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="grid grid--6">
+        {anlaesse.map((a) => (
+          <a class="tile reveal" href={`/geschenke/${a.id}/`}>
+            <span class="tile__script">{a.data.gravur}</span>
+            <span><span class="tile__label">{a.data.titel} <Icon name="arrow" /></span><span class="xs muted">{a.data.intro.slice(0, 80)}…</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHead eyebrow="INSPIRATION" title="Geschenk-Ratgeber" />
+      <div class="grid grid--3">{posts.map((p) => <PostCard post={p} />)}</div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

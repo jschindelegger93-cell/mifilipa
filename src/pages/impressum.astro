@@ -1,0 +1,13 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../lib/site';
+const i = site.impressum;
+---
+<Legal title="Impressum | Mi Filipa" h1="Impressum" path="/impressum/" description="Impressum und Offenlegung gemäß § 5 ECG und § 25 MedienG von Mi Filipa." noindex>
+  <p><strong>Medieninhaberin und Diensteanbieterin</strong><br />{i.name}<br />{site.marke}<br />{i.adresse}<br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p>Unternehmensgegenstand: {i.gewerbe}<br />UID-Nummer: {i.uid}<br />Gewerbebehörde: {i.behoerde}<br />Mitglied der Wirtschaftskammer Österreich [PLATZHALTER: Fachgruppe]</p>
+  <p>Anwendbare Rechtsvorschriften: Gewerbeordnung, abrufbar unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></p>
+  <h2>Online-Streitbeilegung</h2>
+  <p>Verbraucher:innen können Beschwerden auch an die Internetstreitschlichtungsstelle Österreich richten: <a href="https://www.ombudsmann.at" rel="noopener">www.ombudsmann.at</a>. [PLATZHALTER: rechtlich prüfen lassen]</p>
+  <p class="small muted">Grundlegende Richtung: Online-Shop für handgravierte Vorratsdosen. Fotos und Texte: {site.marke}.</p>
+</Legal>

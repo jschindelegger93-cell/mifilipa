@@ -1,0 +1,255 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProductCard from '../components/ProductCard.astro';
+import PostCard from '../components/PostCard.astro';
+import FaqList from '../components/FaqList.astro';
+import JarPreview from '../components/JarPreview.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { site, euro, GRAVUREN, MAX_ZEICHEN, SITE_URL } from '../lib/site';
+import heroImg from '../assets/img/gravur-mama.jpg';
+import detailImg from '../assets/img/gravur-detail.jpg';
+
+const produkte = (await getCollection('produkte')).sort((a, b) => a.data.sortierung - b.data.sortierung);
+const ORDER = ['mama', 'oma', 'opa', 'papa', 'hochzeit', 'weihnachten'];
+const anlaesse = (await getCollection('anlaesse')).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const posts = (await getCollection('ratgeber')).sort((a, b) => +b.data.datum - +a.data.datum).slice(0, 3);
+const faqAll = await getCollection('faq');
+const faqTop = ['gravur-1', 'gravur-2', 'produkt-1', 'gravur-4', 'bestellung-1', 'versand-3'].map((id) => faqAll.find((f) => f.id === id)!.data);
+const S = produkte.find((p) => p.data.groesse === 'S')!;
+const L = produkte.find((p) => p.data.groesse === 'L')!;
+const SET = produkte.find((p) => p.data.groesse === 'Set')!;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Handgravierte Vorratsdosen',
+    itemListElement: produkte.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/shop/${p.id}/`, name: p.data.name })),
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqTop.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) },
+];
+---
+<Base
+  title="Vorratsdosen mit Gravur – handgraviert mit Namen | Mi Filipa"
+  description="Glas-Vorratsdosen mit Deckel & Silikondichtung, von Hand mit Namen oder Mama, Oma, Opa, Papa graviert. Persönliches Geschenk ab € 24,90."
+  schema={schema}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow">HANDGRAVUR · VORRATSDOSEN AUS GLAS</p>
+        <h1>Deine Vorratsdose, <span class="mark">von Hand</span> mit <span class="mark">Namen</span> graviert.</h1>
+        <p class="hero__sub">Glasdosen mit Deckel und Silikondichtung in 13 oz und 34 oz – mit deinem Wunschnamen oder als Mama, Oma, Opa, Papa. Fertig in {site.fertigungszeit}.</p>
+        <div class="btn-row">
+          <a class="btn" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="hero">Jetzt Dose gestalten <Icon name="arrow" /></a>
+          <a class="btn btn--outline" href="/shop/" data-track="cta_click" data-track-pos="hero-2">Einzeldose ab {euro(S.data.preis)}</a>
+        </div>
+        <ul class="checks">
+          <li>Jede Gravur von Hand – jede Dose ein Unikat</li>
+          <li>Fertig graviert in {site.fertigungszeit}</li>
+          <li>Gratis Versand in Österreich ab € {site.versandfreiAb}</li>
+        </ul>
+      </div>
+      <figure class="hero__media" style="margin:0">
+        <div class="hero__img">
+          <Image src={heroImg} alt="Hand hält eine Glas-Vorratsdose mit der kalligrafischen Handgravur „Mama“ ins Tageslicht" widths={[420, 640, 900, 1200]} sizes="(min-width:900px) 520px, 92vw" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="float-card float-card--tr">
+          <span class="ic-wrap"><Icon name="hand" /></span>
+          <span><strong>Von Hand graviert</strong>Keine Laser, keine Schablone</span>
+        </div>
+        <div class="float-card float-card--bl">
+          <span class="avatar" aria-hidden="true">MF</span>
+          <span><strong>Die Künstlerin</strong>graviert jede Dose persönlich</span>
+        </div>
+        <figcaption class="caption"><Icon name="pin" /> Handgravur „Mama“ · Atelier Mi Filipa</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust" aria-label="Vorteile">
+    <div class="container">
+      <ul class="trust__list">
+        <li class="trust__item"><span class="ic-wrap"><Icon name="pen" /></span><span><strong>Handgravur</strong>Kalligrafisch, jede ein Unikat</span></li>
+        <li class="trust__item"><span class="ic-wrap"><Icon name="clock" /></span><span><strong>{site.fertigungszeit}</strong>bis deine Gravur fertig ist</span></li>
+        <li class="trust__item"><span class="ic-wrap"><Icon name="shield" /></span><span><strong>Silikondichtung</strong>Vorräte bleiben frisch</span></li>
+        <li class="trust__item"><span class="ic-wrap"><Icon name="truck" /></span><span><strong>Gratis ab € {site.versandfreiAb}</strong>Versand in Österreich</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GRATIS-TOOL: GRAVUR-VORSCHAU -->
+  <section class="section" id="vorschau" aria-labelledby="vorschau-h">
+    <div class="container preview-tool" data-preview-tool>
+      <div>
+        <SectionHead eyebrow="GRAVUR-VORSCHAU" title="So sieht dein Name auf Glas aus" id="vorschau-h" intro="Tipp einen Namen ein oder wähle eine Gravur – die Vorschau zeigt dir sofort Schriftstil und Wirkung. Kostenlos und ohne Anmeldung." />
+        <div class="field">
+          <label for="preview-name">Name oder Wort</label>
+          <input class="input" id="preview-name" type="text" maxlength={MAX_ZEICHEN} autocomplete="off" placeholder="z. B. Lena" data-preview-input />
+          <span class="field__hint">Bis {MAX_ZEICHEN} Zeichen · oder wähle:</span>
+        </div>
+        <div class="chips" role="group" aria-label="Beliebte Gravuren">
+          {GRAVUREN.map((g) => <button class="chip chip--script" type="button" data-preview-chip={g} aria-pressed={g === 'Mama' ? 'true' : 'false'}>{g}</button>)}
+        </div>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn" href="/shop/set-s-und-l/?gravur=Mama" data-preview-cta data-track="cta_click" data-track-pos="preview">So gravieren lassen <Icon name="arrow" /></a>
+        </div>
+        <p class="xs muted" style="margin-top:14px">Die Vorschau zeigt den Schriftstil. Weil von Hand graviert wird, ist jede Gravur im Detail einzigartig.</p>
+      </div>
+      <div class="reveal">
+        <JarPreview id="home-jar" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ANLÄSSE -->
+  <section class="section section--sand" aria-labelledby="anlass-h">
+    <div class="container">
+      <SectionHead eyebrow="FÜR WEN IST DEINE DOSE?" title="Ein Geschenk mit Bedeutung" id="anlass-h" intro="Wähle den Anlass – wir zeigen dir passende Größen und Gravuren." center />
+      <div class="grid grid--6">
+        {anlaesse.map((a) => (
+          <a class="tile reveal" href={`/geschenke/${a.id}/`} data-track="occasion_click" data-track-pos={a.id}>
+            <span class="tile__script">{a.data.gravur}</span>
+            <span class="tile__label">{a.data.titel} <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GRÖSSE WÄHLEN -->
+  <section class="section" aria-labelledby="groesse-h">
+    <div class="container">
+      <SectionHead eyebrow="KLEIN, GROSS ODER BEIDE?" title="Welche Größe passt zu dir?" id="groesse-h" intro="Faustregel: Klein für alles, was du löffelweise nimmst – groß für alles, was du in Packungen kaufst." center />
+      <div class="compare">
+        <div class="plan reveal">
+          <span class="plan__badge">Kompakt</span>
+          <h3>Vorratsdose S</h3>
+          <p class="meta" style="margin:0">{S.data.volumen}</p>
+          <div class="price">{euro(S.data.preis)}<small>pro Dose inkl. Gravur*</small></div>
+          <ul class="checks">
+            <li>Für Gewürze, Nüsse, Tee, Kaffee</li>
+            <li>Passt in jedes Küchenregal</li>
+            <li>1 Gravur nach Wunsch</li>
+            <li>Ideal als kleines Geschenk</li>
+          </ul>
+          <div class="plan__foot"><a class="btn btn--outline btn--block" href={`/shop/${S.id}/`}>S gestalten</a></div>
+        </div>
+        <div class="plan plan--rec reveal">
+          <span class="plan__badge">Empfohlen</span>
+          <h3>Set S + L</h3>
+          <p class="meta" style="margin:0">{SET.data.volumen}</p>
+          <div class="price">{euro(SET.data.preis)}{SET.data.preisAlt && <s>{euro(SET.data.preisAlt)}</s>}<small>2 Dosen, 2 Gravuren*</small></div>
+          <ul class="checks">
+            <li>Beide Größen für die ganze Küche</li>
+            <li>Zwei Gravuren, z. B. „Oma“ & „Opa“</li>
+            <li>Du sparst € 4,90</li>
+            <li>Unser beliebtestes Geschenk</li>
+          </ul>
+          <div class="plan__foot">
+            <a class="btn btn--block" href={`/shop/${SET.id}/`} data-track="cta_click" data-track-pos="compare-set">Set gestalten <Icon name="arrow" /></a>
+          </div>
+        </div>
+        <div class="plan reveal">
+          <span class="plan__badge">Vorrat</span>
+          <h3>Vorratsdose L</h3>
+          <p class="meta" style="margin:0">{L.data.volumen}</p>
+          <div class="price">{euro(L.data.preis)}<small>pro Dose inkl. Gravur*</small></div>
+          <ul class="checks">
+            <li>Für Mehl, Zucker, Reis, Pasta</li>
+            <li>Ganze Packung auf einen Blick</li>
+            <li>1 Gravur nach Wunsch</li>
+            <li>Für Familie & Hochzeit</li>
+          </ul>
+          <div class="plan__foot"><a class="btn btn--outline btn--block" href={`/shop/${L.id}/`}>L gestalten</a></div>
+        </div>
+      </div>
+      <p class="footnote center" style="text-align:center">* Preise inkl. MwSt. und Handgravur, zzgl. Versand ({euro(site.versandkosten)}, gratis ab € {site.versandfreiAb} in Österreich). <a href="/ratgeber/oz-in-ml-umrechnen/">Was passt in welche Dose?</a></p>
+    </div>
+  </section>
+
+  <!-- PRODUKTE -->
+  <section class="section section--white" aria-labelledby="shop-h">
+    <div class="container">
+      <SectionHead eyebrow="DER SHOP" title="Handgraviert. Für jeden Tag." id="shop-h" intro="Drei Varianten, eine Handschrift – jede Dose wird nach deiner Bestellung graviert." />
+      <div class="grid grid--3">
+        {produkte.map((p) => <ProductCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="section section--sand" aria-labelledby="ablauf-h">
+    <div class="container">
+      <SectionHead eyebrow="SO ENTSTEHT DEINE DOSE" title="Von deinem Namen zur fertigen Gravur" id="ablauf-h" intro="Keine Vorlage, keine Massenware: Deine Dose wird erst graviert, wenn du sie bestellst." center />
+      <ol class="steps">
+        <li class="step reveal"><span class="step__num">1</span><div><h3>Gestalten</h3><p>Größe wählen, Namen eingeben oder Mama, Oma, Opa, Papa auswählen.</p><span class="step__time"><Icon name="clock" /> ca. 2 Minuten</span></div></li>
+        <li class="step reveal"><span class="step__num">2</span><div><h3>Bestätigen</h3><p>Du bekommst eine Bestellbestätigung mit allen Details und den Zahlungsinfos.</p><span class="step__time"><Icon name="clock" /> innerhalb 1 Werktags</span></div></li>
+        <li class="step reveal"><span class="step__num">3</span><div><h3>Gravieren</h3><p>Die Künstlerin graviert deine Dose von Hand – Buchstabe für Buchstabe.</p><span class="step__time"><Icon name="clock" /> {site.fertigungszeit}</span></div></li>
+        <li class="step reveal"><span class="step__num">4</span><div><h3>Auspacken</h3><p>Sicher verpackt kommt deine Dose zu dir oder direkt zur beschenkten Person.</p><span class="step__time"><Icon name="truck" /> 1–3 Werktage Versand (AT)</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WARUM HANDGRAVUR -->
+  <section class="section section--ink" aria-labelledby="warum-h">
+    <div class="container split">
+      <div class="media-frame reveal" style="aspect-ratio:6/5">
+        <Image src={detailImg} alt="Nahaufnahme: feine kalligrafische Linien einer Handgravur auf Glas" widths={[500, 800, 1100]} sizes="(min-width:900px) 45vw, 92vw" />
+      </div>
+      <div>
+        <SectionHead eyebrow="WARUM HANDGRAVUR?" title="Laser kann jeder. Handschrift nicht." id="warum-h" intro="Die meisten personalisierten Gläser kommen aus der Maschine – jedes gleich. Bei Mi Filipa entsteht jede Gravur von Hand." />
+        <div class="args">
+          <div class="arg reveal"><h3>Ein echtes Unikat</h3><p>Kein Schwung gleicht dem anderen. Deine Dose gibt es genau so nur einmal.</p></div>
+          <div class="arg reveal"><h3>Bleibt im Glas</h3><p>Die Gravur wird ins Glas eingearbeitet, nicht aufgedruckt – sie kann nicht abblättern.</p></div>
+          <div class="arg reveal"><h3>Jeden Tag in Gebrauch</h3><p>Ein Geschenk, das nicht im Schrank verschwindet, sondern in der Küche steht.</p></div>
+          <div class="arg reveal"><h3>Luftdicht & sichtbar</h3><p>Silikondichtung im Deckel, klares Glas: Vorräte bleiben frisch und auf einen Blick sichtbar.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KÜNSTLERIN -->
+  <section class="section" aria-labelledby="kuenstlerin-h">
+    <div class="container split split--rev">
+      <div class="media-frame reveal" style="aspect-ratio:4/5;display:grid;place-items:center;background:var(--sand)">
+        <!-- [PLATZHALTER] Porträt der Künstlerin beim Gravieren, Tageslicht, Hochformat 4:5 -->
+        <p class="center muted small" style="padding:24px;max-width:30ch">[PLATZHALTER] Foto der Künstlerin beim Gravieren · Tageslicht, Hochformat 4:5</p>
+      </div>
+      <div>
+        <p class="eyebrow">DIE KÜNSTLERIN</p>
+        <h2 id="kuenstlerin-h">Hinter jeder Gravur steht eine Hand</h2>
+        <blockquote class="quote">„Ich graviere jede Dose so, als wäre sie für meine eigene Familie.“</blockquote>
+        <p class="muted measure">Mi Filipa ist das Atelier einer jungen Gravur-Künstlerin. {site.bedeutung} Der Name steht für das, worum es bei jeder Dose geht: etwas Eigenes, Persönliches, das einem Menschen gehört. [PLATZHALTER: 2–3 Sätze zur Künstlerin – Werdegang, seit wann sie graviert]</p>
+        <p class="signature" aria-hidden="true">Mi Filipa</p>
+        <a class="link-arrow" href="/ueber-mich/">Mehr über mich <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--sand" aria-labelledby="faq-h">
+    <div class="container narrow">
+      <SectionHead eyebrow="FRAGEN & ANTWORTEN" title="Gut zu wissen" id="faq-h" center />
+      <FaqList items={faqTop} open={0} />
+      <p class="center" style="text-align:center;margin-top:28px"><a class="link-arrow" href="/faq/">Alle Fragen & Antworten <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- RATGEBER -->
+  <section class="section" aria-labelledby="ratgeber-h">
+    <div class="container">
+      <SectionHead eyebrow="RATGEBER" title="Ideen für Küche & Geschenke" id="ratgeber-h" intro="Vorräte richtig lagern, Gravuren pflegen, das passende Geschenk finden." />
+      <div class="grid grid--3">{posts.map((p) => <PostCard post={p} />)}</div>
+      <p style="margin-top:28px"><a class="link-arrow" href="/ratgeber/">Alle Ratgeber-Artikel <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

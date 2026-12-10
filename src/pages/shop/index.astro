@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { site, euro, SITE_URL } from '../../lib/site';
+
+const produkte = (await getCollection('produkte')).sort((a, b) => a.data.sortierung - b.data.sortierung);
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Shop', href: '/shop/' }];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Handgravierte Vorratsdosen – Shop', url: `${SITE_URL}/shop/`,
+  mainEntity: { '@type': 'ItemList', itemListElement: produkte.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/shop/${p.id}/`, name: p.data.name })) },
+}];
+const filter = [
+  ['alle', 'Alle'], ['S', '13 oz'], ['L', '34 oz'], ['Set', 'Sets'],
+];
+---
+<Base title="Shop: Vorratsdosen mit Gravur kaufen | Mi Filipa" description="Handgravierte Glas-Vorratsdosen in 13 oz und 34 oz oder als Set – mit Namen oder Mama, Oma, Opa, Papa. Ab € 24,90, fertig in 3–5 Werktagen." crumbs={crumbs} schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">SHOP · HANDGRAVIERT</p>
+      <h1>Vorratsdosen mit Gravur</h1>
+      <p class="lead">Glas-Vorratsdosen mit Deckel und Silikondichtung, von Hand graviert mit deinem Wunschnamen. Zwei Größen, ab {euro(24.9)}.</p>
+      <ul class="checks" style="margin-top:22px;font-size:var(--fs-s)">
+        <li>Preise inkl. Handgravur und MwSt.</li>
+        <li>Fertig in {site.fertigungszeit}</li>
+        <li>Gratis Versand in Österreich ab € {site.versandfreiAb}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(24px,4vw,48px)" data-shop>
+    <div class="container">
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Nach Größe filtern">
+          {filter.map(([v, l], i) => <button class="chip" type="button" data-filter={v} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+        </div>
+        <label class="small" style="display:flex;gap:10px;align-items:center">Sortieren
+          <select class="sort" data-sort>
+            <option value="empfohlen">Empfohlen</option>
+            <option value="preis-auf">Preis aufsteigend</option>
+            <option value="preis-ab">Preis absteigend</option>
+          </select>
+        </label>
+      </div>
+      <p class="small muted" aria-live="polite" data-result-count>{produkte.length} Produkte</p>
+      <div class="grid grid--3" data-grid>
+        {produkte.map((p, i) => <ProductCard p={p} eager={i < 2} />)}
+      </div>
+      <div class="empty" data-empty hidden>
+        <p>Für diese Auswahl gibt es gerade keine Dose.</p>
+        <button class="btn btn--outline" type="button" data-reset>Filter zurücksetzen</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHead eyebrow="IM VERGLEICH" title="Welche Dose bietet was?" />
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr-only">Merkmal</span></th>{produkte.map((p) => <th scope="col">{p.data.kurzname}</th>)}</tr></thead>
+          <tbody>
+            <tr><th scope="row">Fassungsvermögen</th>{produkte.map((p) => <td>{p.data.volumen}</td>)}</tr>
+            <tr><th scope="row">Anzahl Gravuren</th>{produkte.map((p) => <td>{p.data.gravurFelder}</td>)}</tr>
+            <tr><th scope="row">Silikondichtung</th>{produkte.map(() => <td>✓</td>)}</tr>
+            <tr><th scope="row">Ideal für</th>{produkte.map((p) => <td>{p.data.groesse === 'S' ? 'Gewürze, Nüsse, Tee' : p.data.groesse === 'L' ? 'Mehl, Reis, Pasta' : 'Die ganze Küche, Paare'}</td>)}</tr>
+            <tr><th scope="row">Preis</th>{produkte.map((p) => <td><strong>{euro(p.data.preis)}</strong></td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="swipe-hint"><Icon name="swipe" /> Tabelle seitlich wischen</p>
+      <div class="notice" style="margin-top:28px"><Icon name="info" /><p style="margin:0"><strong>Alle Preise inklusive:</strong> Handgravur, Dose mit Deckel und Silikondichtung, sichere Verpackung. Sonderwünsche wie längere Texte oder größere Stückzahlen? <a href="/kontakt/">Schreib mir</a>.</p></div>
+    </div>
+  </section>
+  <CtaBand title="Unsicher bei der Größe?" text="Das Set S + L deckt die ganze Küche ab – und du kannst jede Dose anders gravieren lassen." />
+</Base>
+<script>
+  import { track } from '../../scripts/tracking';
+  const root = document.querySelector<HTMLElement>('[data-shop]')!;
+  const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-product]'));
+  const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  const counter = root.querySelector<HTMLElement>('[data-result-count]')!;
+  const url = new URL(location.href);
+  let size = url.searchParams.get('groesse') || 'alle';
+  if (url.searchParams.get('sort')) sort.value = url.searchParams.get('sort')!;
+  const apply = () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === size)));
+    let visible = 0;
+    cards.forEach((c) => { const show = size === 'alle' || c.dataset.size === size; c.hidden = !show; if (show) visible++; });
+    const s = sort.value;
+    cards.sort((a, b) => s === 'preis-auf' ? +a.dataset.price! - +b.dataset.price! : s === 'preis-ab' ? +b.dataset.price! - +a.dataset.price! : +a.dataset.sort! - +b.dataset.sort!).forEach((c) => grid.append(c));
+    empty.hidden = visible > 0;
+    counter.textContent = `${visible} ${visible === 1 ? 'Produkt' : 'Produkte'}`;
+    const u = new URL(location.href);
+    size === 'alle' ? u.searchParams.delete('groesse') : u.searchParams.set('groesse', size);
+    s === 'empfohlen' ? u.searchParams.delete('sort') : u.searchParams.set('sort', s);
+    history.replaceState(null, '', u);
+  };
+  chips.forEach((c) => c.addEventListener('click', () => { size = c.dataset.filter!; apply(); track('filter_use', { groesse: size }); }));
+  sort.addEventListener('change', () => { apply(); track('filter_use', { sort: sort.value }); });
+  root.querySelector('[data-reset]')?.addEventListener('click', () => { size = 'alle'; sort.value = 'empfohlen'; apply(); });
+  apply();
+</script>

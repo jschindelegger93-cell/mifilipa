@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import img from '../assets/img/gravur-detail.jpg';
+interface Props { title?: string; text?: string }
+const { title = 'Bereit für deine eigene Dose?', text = 'Name eingeben, Größe wählen, fertig – die Künstlerin graviert sie in 3–5 Werktagen von Hand.' } = Astro.props;
+---
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band__text">
+        <p class="eyebrow">JETZT GESTALTEN</p>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <div class="btn-row">
+          <a class="btn btn--light" href="/shop/set-s-und-l/" data-track="cta_click" data-track-pos="cta-band">Dose gestalten <Icon name="arrow" /></a>
+          <a class="btn btn--ghost-light" href="/shop/" data-track="cta_click" data-track-pos="cta-band-2">Alle Größen ansehen</a>
+        </div>
+      </div>
+      <div class="cta-band__media">
+        <Image src={img} alt="Nahaufnahme einer kalligrafischen Handgravur auf Glas" widths={[500, 800]} sizes="(min-width:900px) 45vw, 100vw" />
+      </div>
+    </div>
+  </div>
+</section>

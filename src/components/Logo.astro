@@ -1,0 +1,7 @@
+---
+import logo from '../assets/logo.svg?raw';
+interface Props { class?: string }
+const { class: cls = 'brand__mono' } = Astro.props;
+const svg = logo.replace('<svg ', `<svg class="${cls}" aria-hidden="true" focusable="false" `).replace(/role="img" aria-label="Mi Filipa"/, '');
+---
+<Fragment set:html={svg} />

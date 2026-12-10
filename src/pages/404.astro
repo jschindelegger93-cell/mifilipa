@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Seite nicht gefunden | Mi Filipa" description="Diese Seite gibt es nicht. Zurück zum Shop oder zur Startseite." noindex>
+  <section class="section">
+    <div class="container narrow" style="text-align:center">
+      <p class="script" style="font-size:clamp(4rem,3rem+5vw,7rem);margin:0;line-height:1">Hoppla</p>
+      <h1 style="font-size:var(--fs-h2)">Diese Seite gibt es nicht.</h1>
+      <p class="muted">Vielleicht hat sich ein Tippfehler eingeschlichen – das passiert uns beim Gravieren nicht.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:24px">
+        <a class="btn" href="/shop/">Zum Shop <Icon name="arrow" /></a>
+        <a class="btn btn--outline" href="/">Zur Startseite</a>
+      </div>
+    </div>
+  </section>
+</Base>

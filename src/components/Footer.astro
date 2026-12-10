@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site } from '../lib/site';
+const cols = [
+  { t: 'Shop', l: [['Alle Dosen', '/shop/'], ['Set S + L', '/shop/set-s-und-l/'], ['Vorratsdose 13 oz', '/shop/vorratsdose-13-oz/'], ['Vorratsdose 34 oz', '/shop/vorratsdose-34-oz/'], ['Warenkorb', '/warenkorb/']] },
+  { t: 'Geschenke', l: [['Für Mama', '/geschenke/mama/'], ['Für Oma', '/geschenke/oma/'], ['Für Opa', '/geschenke/opa/'], ['Für Papa', '/geschenke/papa/'], ['Hochzeit', '/geschenke/hochzeit/'], ['Weihnachten', '/geschenke/weihnachten/']] },
+  { t: 'Service', l: [['Die Gravur', '/gravur/'], ['Versand & Rückgabe', '/versand/'], ['FAQ', '/faq/'], ['Ratgeber', '/ratgeber/'], ['Kontakt', '/kontakt/']] },
+  { t: 'Mi Filipa', l: [['Über mich', '/ueber-mich/'], ['Instagram', site.instagram], [site.email, `mailto:${site.email}`]] },
+];
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo />
+        <p>{site.claim}. Jede Gravur entsteht von Hand – jede Dose ist ein Unikat. <span class="script" style="font-size:1.3rem">{site.bedeutung}</span></p>
+      </div>
+      {cols.map((c) => (
+        <div class="footer__col">
+          <details open>
+            <summary><h2>{c.t}</h2><Icon name="chev" /></summary>
+            <ul>{c.l.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+          </details>
+        </div>
+      ))}
+    </div>
+    <div class="footer__bottom">
+      <p>© {year} {site.marke} · {site.ort}</p>
+      <ul>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="/agb/">AGB</a></li>
+        <li><a href="/versand/">Versand</a></li>
+        <li><button type="button" data-cookie-open>Cookie-Einstellungen</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>

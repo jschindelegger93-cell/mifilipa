@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+const faq = (await getCollection('faq')).map((f) => f.data);
+const themen = [...new Set(faq.map((f) => f.thema))];
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'FAQ', href: '/faq/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) }];
+---
+<Base title="FAQ – Fragen zu Gravur, Bestellung & Versand | Mi Filipa" description="Antworten auf alle Fragen zu handgravierten Vorratsdosen: Gravur, Größen, Pflege, Bezahlung, Versand und Rückgabe." crumbs={crumbs} schema={schema}>
+  <section class="page-hero">
+    <div class="container narrow">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">FRAGEN & ANTWORTEN</p>
+      <h1>Alles, was du wissen möchtest</h1>
+      <div class="field" style="margin-top:20px"><label for="faq-q" class="sr-only">FAQ durchsuchen</label><input class="input" id="faq-q" type="search" placeholder="Frage suchen, z. B. Versand" data-faq-search /></div>
+      <p class="small muted" data-faq-none hidden>Keine passende Frage gefunden. <a href="/kontakt/">Schreib mir direkt.</a></p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="container narrow">
+      {themen.map((t) => (
+        <div class="faq-group" data-faq-group>
+          <h2>{t}</h2>
+          <FaqList items={faq.filter((f) => f.thema === t)} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Noch Fragen offen?" text="Schreib mir über das Kontaktformular – oder gestalte gleich deine Dose." />
+</Base>
+<script>
+  const q = document.querySelector<HTMLInputElement>('[data-faq-search]')!;
+  const none = document.querySelector<HTMLElement>('[data-faq-none]')!;
+  q.addEventListener('input', () => {
+    const s = q.value.trim().toLowerCase();
+    let any = 0;
+    document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((g) => {
+      let vis = 0;
+      g.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => { const hit = !s || d.textContent!.toLowerCase().includes(s); d.hidden = !hit; if (hit) vis++; if (s && hit) d.open = true; });
+      g.hidden = !vis; any += vis;
+    });
+    none.hidden = any > 0;
+  });
+</script>

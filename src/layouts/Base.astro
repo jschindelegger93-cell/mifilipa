@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import Icons from '../components/Icons.astro';
+import Announcement from '../components/Announcement.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import Cookie from '../components/Cookie.astro';
+import { KLICKDUMMY, TRACKING_LOG, site, SITE_URL } from '../lib/site';
+import ogDefault from '../assets/img/gravur-mama.jpg';
+import { getImage } from 'astro:assets';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
+  crumbs?: Crumb[];
+  bodyClass?: string;
+  type?: 'website' | 'article' | 'product';
+}
+const { title, description, image, noindex = false, schema = [], crumbs, bodyClass = '', type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const og = await getImage({ src: image ?? ogDefault, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, SITE_URL).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#org`,
+  name: site.marke,
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.svg`,
+  email: site.email,
+  description: `${site.claim}. ${site.bedeutung}`,
+  sameAs: [site.instagram],
+};
+const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#web`, name: site.marke, url: SITE_URL, inLanguage: 'de-AT', publisher: { '@id': `${SITE_URL}/#org` } };
+const crumbLd = crumbs?.length
+  ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, SITE_URL).href })) }]
+  : [];
+const ld = [org, websiteLd, ...crumbLd, ...schema];
+const robots = KLICKDUMMY || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+---
+<!doctype html>
+<html lang="de-AT" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <!-- BEI GO-LIVE ENTFERNEN: KLICKDUMMY in src/lib/site.ts auf false setzen -->
+    <meta name="robots" content={robots} />
+    <meta property="og:type" content={type === 'article' ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.marke} />
+    <meta property="og:locale" content="de_AT" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#161413" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-Zusammenfassung" />
+    <script is:inline>document.documentElement.classList.replace('no-js','js');</script>
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    <!-- Google Tag Manager – erst nach Cookie-Zustimmung aktivieren
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+    -->
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <Icons />
+    <Announcement />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CartDrawer />
+    <MobileBar />
+    <Cookie />
+    {TRACKING_LOG && (
+      <div class="tlog" data-tlog>
+        <div class="tlog__list" data-tlog-list aria-live="polite"></div>
+        <button class="tlog__btn" type="button" data-tlog-toggle aria-expanded="false">Tracking-Log <b data-tlog-count>0</b></button>
+      </div>
+    )}
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

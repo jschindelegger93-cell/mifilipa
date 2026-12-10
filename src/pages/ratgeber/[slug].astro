@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import FaqList from '../../components/FaqList.astro';
+import PostCard from '../../components/PostCard.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { site, dateAT, SITE_URL } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getCollection('ratgeber')).map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const all = await getCollection('ratgeber');
+const related = all.filter((p) => p.id !== post.id && p.data.kategorie === d.kategorie).slice(0, 3);
+const produkte = (await getCollection('produkte')).sort((a, b) => a.data.sortierung - b.data.sortierung).slice(0, 2);
+const url = `${SITE_URL}/ratgeber/${post.id}/`;
+const imgUrl = d.bild ? new URL((await getImage({ src: d.bild, width: 1200, format: 'jpg' })).src, SITE_URL).href : undefined;
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Ratgeber', href: '/ratgeber/' }, { name: d.title, href: `/ratgeber/${post.id}/` }];
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.seo.description ?? d.kurzantwort, inLanguage: 'de-AT',
+    datePublished: d.datum.toISOString(), dateModified: (d.aktualisiert ?? d.datum).toISOString(), mainEntityOfPage: url, image: imgUrl,
+    author: { '@type': 'Person', name: site.kuenstlerin, jobTitle: 'Gravur-Künstlerin', worksFor: { '@id': `${SITE_URL}/#org` } },
+    publisher: { '@id': `${SITE_URL}/#org` },
+  },
+  ...(d.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) }] : []),
+];
+---
+<Base title={d.seo.title ? `${d.seo.title} | Mi Filipa` : `${d.title} | Mi Filipa`} description={d.seo.description ?? d.kurzantwort.slice(0, 155)} image={d.bild} crumbs={crumbs} schema={schema} type="article" noindex={d.seo.noindex}>
+  <article>
+    <header class="page-hero">
+      <div class="container narrow">
+        <Crumbs items={crumbs} />
+        <p class="eyebrow">{d.kategorie.toUpperCase()}</p>
+        <h1>{d.title}</h1>
+        <div class="byline">
+          <span class="avatar" style="width:36px;height:36px;font-size:1rem" aria-hidden="true">MF</span>
+          <span>Von {site.kuenstlerin}, Gravur-Künstlerin bei Mi Filipa</span>
+          <span>·</span><span>{d.lesezeit} Min. Lesezeit</span>
+          <span>·</span><span>Zuletzt aktualisiert: <time datetime={(d.aktualisiert ?? d.datum).toISOString()}>{dateAT(d.aktualisiert ?? d.datum)}</time></span>
+        </div>
+      </div>
+    </header>
+    <div class="section" style="padding-top:clamp(20px,3vw,40px)">
+      <div class="container narrow">
+        <div class="answer-box"><strong>Kurz gesagt</strong>{d.kurzantwort}</div>
+        {d.bild && <figure style="margin:0 0 32px"><div class="media-frame" style="aspect-ratio:16/10"><Image src={d.bild} alt={d.bildAlt ?? ''} widths={[600, 900, 1300]} sizes="(min-width:860px) 780px, 92vw" loading="eager" /></div></figure>}
+        <div class="prose"><Content /></div>
+        {d.faq.length > 0 && (
+          <section style="margin-top:48px" aria-labelledby="art-faq">
+            <h2 id="art-faq" style="font-size:var(--fs-h3)">Häufige Fragen</h2>
+            <FaqList items={d.faq} />
+          </section>
+        )}
+        <div class="notice" style="margin-top:40px"><Icon name="pen" /><p style="margin:0">Du suchst eine Vorratsdose mit persönlicher Note? Bei Mi Filipa wird jede Dose von Hand graviert. <a href="/shop/">Zum Shop</a></p></div>
+      </div>
+    </div>
+  </article>
+  <section class="section section--white">
+    <div class="container">
+      <h2 style="font-size:var(--fs-h3)">Passende Dosen</h2>
+      <div class="grid grid--2">{produkte.map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2 style="font-size:var(--fs-h3)">Weiterlesen</h2>
+        <div class="grid grid--3">{related.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>

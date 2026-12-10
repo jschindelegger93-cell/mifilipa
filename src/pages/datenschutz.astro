@@ -1,0 +1,21 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../lib/site';
+---
+<Legal title="Datenschutzerklärung | Mi Filipa" h1="Datenschutzerklärung" path="/datenschutz/" description="Informationen zur Verarbeitung personenbezogener Daten im Online-Shop von Mi Filipa gemäß DSGVO." noindex>
+  <p>[PLATZHALTER: Vollständige Datenschutzerklärung rechtlich prüfen lassen. Die folgende Struktur deckt die auf dieser Website eingesetzten Funktionen ab.]</p>
+  <h2>1. Verantwortliche</h2>
+  <p>{site.impressum.name}, {site.impressum.adresse}, <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <h2>2. Bestellungen</h2>
+  <p>Für die Abwicklung deiner Bestellung verarbeiten wir Name, E-Mail, Lieferadresse, optional Telefon sowie deine Gravurwünsche (Art. 6 Abs. 1 lit. b DSGVO). Rechnungsdaten werden gemäß den steuerrechtlichen Aufbewahrungspflichten 7 Jahre gespeichert.</p>
+  <h2>3. Kontaktformular</h2>
+  <p>Angaben aus dem Kontaktformular verwenden wir ausschließlich zur Beantwortung deiner Anfrage.</p>
+  <h2>4. Hosting & Formulare</h2>
+  <p>Diese Website wird bei Netlify, Inc. gehostet. Formulareingaben werden über Netlify Forms übermittelt. [PLATZHALTER: Angaben zu Auftragsverarbeitung und Drittlandübermittlung]</p>
+  <h2>5. Lokale Speicherung</h2>
+  <p>Dein Warenkorb, deine Cookie-Auswahl und das Ausblenden der Hinweisleiste werden lokal in deinem Browser gespeichert (localStorage) und nicht an uns übertragen.</p>
+  <h2>6. Cookies & Statistik</h2>
+  <p>Statistik-Dienste werden nur nach deiner Einwilligung geladen (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit über „Cookie-Einstellungen“ im Footer widerrufen. [PLATZHALTER: eingesetzte Dienste]</p>
+  <h2>7. Deine Rechte</h2>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Beschwerden kannst du an die Österreichische Datenschutzbehörde richten (<a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>).</p>
+</Legal>

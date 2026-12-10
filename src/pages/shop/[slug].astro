@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import FaqList from '../../components/FaqList.astro';
+import JarPreview from '../../components/JarPreview.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { site, euro, GRAVUREN, MAX_ZEICHEN, SITE_URL } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const produkte = await getCollection('produkte');
+  return produkte.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const others = (await getCollection('produkte')).filter((o) => o.id !== p.id).sort((a, b) => a.data.sortierung - b.data.sortierung);
+const faqAll = await getCollection('faq');
+const faq = [...d.faq, ...['gravur-3', 'gravur-4', 'versand-1', 'versand-3'].map((id) => faqAll.find((f) => f.id === id)!.data)];
+const crumbs = [{ name: 'Startseite', href: '/' }, { name: 'Shop', href: '/shop/' }, { name: d.kurzname, href: `/shop/${p.id}/` }];
+const img = await getImage({ src: d.bilder[0].src, width: 1200, format: 'jpg' });
+const labels = d.gravurFelder === 2 ? ['Gravur große Dose (34 oz)', 'Gravur kleine Dose (13 oz)'] : ['Deine Gravur'];
+const presets = d.gravurFelder === 2 ? ['Oma', 'Opa'] : ['Mama'];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: d.name,
+    description: d.nutzen,
+    image: [new URL(img.src, SITE_URL).href],
+    sku: `MF-${p.id}`,
+    brand: { '@type': 'Brand', name: site.marke },
+    material: 'Glas, Silikon',
+    offers: {
+      '@type': 'Offer',
+      url: `${SITE_URL}/shop/${p.id}/`,
+      priceCurrency: 'EUR',
+      price: d.preis.toFixed(2),
+      availability: d.verfuegbar ? 'https://schema.org/MadeToOrder' : 'https://schema.org/OutOfStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@id': `${SITE_URL}/#org` },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: site.versandkosten.toFixed(2), currency: 'EUR' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'AT' },
+        deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 5, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' } },
+      },
+      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'AT', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' },
+    },
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) },
+];
+---
+<Base title={d.seo.title ?? `${d.name} | Mi Filipa`} description={d.seo.description ?? d.nutzen} image={d.bilder[0].src} crumbs={crumbs} schema={schema} type="product" noindex={d.seo.noindex}>
+  <section class="section" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="pdp">
+        <div class="pdp__gallery" data-gallery>
+          <div class="gallery__track" data-gallery-track tabindex="0" aria-label="Produktbilder">
+            {d.bilder.map((b, i) => (
+              <div class="gallery__slide">
+                <Image src={b.src} alt={b.alt} widths={[480, 760, 1100, 1400]} sizes="(min-width:960px) 52vw, 94vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+              </div>
+            ))}
+          </div>
+          {d.bilder.length > 1 && (
+            <div class="gallery__thumbs">
+              {d.bilder.map((b, i) => (
+                <button class="gallery__thumb" type="button" data-thumb aria-current={i === 0 ? 'true' : 'false'} aria-label={`Bild ${i + 1} anzeigen`}>
+                  <Image src={b.src} alt="" width={150} height={150} />
+                </button>
+              ))}
+            </div>
+          )}
+          <p class="caption"><Icon name="info" /> Produktfotos folgen – Beispielgravur „Mama“ aus dem Atelier.</p>
+        </div>
+
+        <div>
+          <p class="eyebrow">{d.volumen.toUpperCase()}</p>
+          <h1>{d.name}</h1>
+          <p class="lead" style="font-size:var(--fs-l);color:var(--ink-2)">{d.nutzen}</p>
+          <div class="pdp__price">
+            <span class="price">{euro(d.preis)}{d.preisAlt && <s>{euro(d.preisAlt)}</s>}</span>
+          </div>
+          <p class="xs muted">inkl. MwSt. und Handgravur · zzgl. <a href="/versand/">Versand</a> ({euro(site.versandkosten)}, gratis ab € {site.versandfreiAb} in AT)</p>
+
+          <form class="config" data-config data-slug={p.id} data-name={d.name} data-price={d.preis} data-max={MAX_ZEICHEN} novalidate>
+            <div class="config__preview"><JarPreview id="pdp-jar" text={presets[0]} /></div>
+            {labels.map((label, idx) => (
+              <fieldset data-gfield>
+                <legend>{label}</legend>
+                <div class="chips" style="margin-bottom:12px">
+                  {GRAVUREN.map((g) => <button class="chip chip--script" type="button" data-chip={g} aria-pressed={g === presets[idx] ? 'true' : 'false'}>{g}</button>)}
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for={`gravur-${idx}`}>…oder eigener Name</label>
+                  <input class="input" id={`gravur-${idx}`} type="text" name={`gravur-${idx}`} value={presets[idx]} maxlength={MAX_ZEICHEN + 6} autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby={`gravur-${idx}-hint`} />
+                  <span class="field__hint" id={`gravur-${idx}-hint`}><span>Groß-/Kleinschreibung wird übernommen</span><span data-count>{presets[idx].length}/{MAX_ZEICHEN}</span></span>
+                  <span class="field__error" data-err aria-live="polite"></span>
+                </div>
+              </fieldset>
+            ))}
+            <div class="buy-row">
+              <div class="qty" role="group" aria-label="Menge">
+                <button type="button" data-step="-1" aria-label="Menge verringern">−</button>
+                <input type="number" name="qty" value="1" min="1" max="20" inputmode="numeric" aria-label="Menge" />
+                <button type="button" data-step="1" aria-label="Menge erhöhen">+</button>
+              </div>
+              <button class="btn" type="submit" data-add data-track="cta_click" data-track-pos="pdp">In den Warenkorb <Icon name="bag" /></button>
+            </div>
+            <noscript><p class="small" style="margin-top:12px">Für den Konfigurator wird JavaScript benötigt. Du kannst deine Bestellung auch per <a href="/kontakt/">Kontaktformular</a> senden.</p></noscript>
+            <ul class="checks small" style="margin-top:20px">
+              <li>Handgravur in {site.fertigungszeit}</li>
+              <li>Bezahlung nach Bestellbestätigung</li>
+              <li>Bruchsicher verpackt</li>
+            </ul>
+          </form>
+
+          <div style="margin-top:36px"><div class="prose"><Content /></div></div>
+          <h2 style="font-size:1.8rem;margin-top:32px">Details</h2>
+          <table class="spec">
+            <tbody>{d.details.map((x) => <tr><th scope="row">{x.label}</th><td>{x.wert}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container narrow">
+      <SectionHead eyebrow="FRAGEN ZU DIESER DOSE" title="Gut zu wissen" center />
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="PASST DAZU" title="Weitere Größen" />
+      <div class="grid grid--2">{others.map((o) => <ProductCard p={o} />)}</div>
+    </div>
+  </section>
+
+  <div class="sticky-buy" data-sticky-buy>
+    <div><strong class="small">{d.kurzname}</strong><div class="price" style="font-size:1.4rem">{euro(d.preis)}</div></div>
+    <button class="btn btn--sm" type="button" data-sticky-add>In den Warenkorb</button>
+  </div>
+</Base>
